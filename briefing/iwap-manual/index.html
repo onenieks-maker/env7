@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M11 6h10M12.5 6v5.4L7.4 22a3.6 3.6 0 0 0 3.3 5h10.6a3.6 3.6 0 0 0 3.3-5l-5.1-10.6V6' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>IWAP 사용설명서 — 3장 매뉴얼 (개요·16탭 | 실무 사용법 | 보고서·주의·연계)</title>
+<title>IWAP 사용설명서 — 5장 매뉴얼 (개요·16:9 HMI | 화면 구성·데이터 구분 | 3D·4시점·Process Overview | AI 13+1·데이터 입력 | 5분 점검·백업)</title>
 <style>
 /* ══════════════════════════════════════════════════════════════
-   IWAP 사용설명서 — 폐수처리장 AI 이상예지시스템 3장 매뉴얼 — 3장 사용설명서 PPT (BRIEFING)
+   IWAP 사용설명서 — 폐수처리 AI 통합 관제 5장 매뉴얼 — 5장 사용설명서 PPT (BRIEFING · 수비올 공식 양식)
    · 1280×720 논리 캔버스(16:9)를 화면에 맞게 transform:scale
    · 키보드 ←/→ · 버튼 · 모바일 스와이프 · 클릭 확대(100% 원본)
-   · IWAP 열기 열기(../../iwap/) · ⬇ PPTX 다운로드(IWAP_사용설명서_3장.pptx)
+   · IWAP 열기(../../iwap/) · ⬇ PPTX 다운로드(IWAP_사용설명서_5장.pptx)
    ══════════════════════════════════════════════════════════════ */
 :root{
   --bg:#0a1020; --card:#13203c; --card2:#18294b; --line:#2a3d66; --line2:#334a77;
@@ -50,7 +50,7 @@ img{display:block;}
   padding:0 4px;line-height:14px;background:#0c1730;}
 .lbl-xs{display:none;}
 #progress{position:fixed;left:0;top:var(--topH);height:2px;background:linear-gradient(90deg,var(--emer),var(--cyan));z-index:41;
-  width:33.3%;transition:width .25s ease;}
+  width:20.0%;transition:width .25s ease;}
 
 /* ── 무대 (16:9) ─────────────────────────────────────── */
 #viewport{position:fixed;left:0;right:0;top:var(--topH);bottom:var(--botH);overflow:hidden;
@@ -177,12 +177,12 @@ img{display:block;}
   <a class="tbtn home" href="../../" title="Portal HOME — JuGu 업무 포털로 돌아가기">🏠 <span class="lbl">Portal HOME</span></a>
   <div class="brand">
     <div class="mark">IW</div>
-    <div class="ttl">IWAP 사용설명서 — 폐수처리장 AI 이상예지시스템 3장 매뉴얼<small>① 개요·접속·16탭  ② 통합 업로드·3D 관제·방류수 TOC 예측·IES 10종  ③ 보고서·백업·주의·연계</small></div>
+    <div class="ttl">IWAP 사용설명서 — 폐수처리 AI 통합 관제 5장 매뉴얼<small>① 표지·한눈에 보기  ② 통합 관제 4영역·데이터 구분  ③ 3D·4시점·Process Overview  ④ AI 13+1·실데이터 입력  ⑤ 5분 점검·백업</small></div>
   </div>
   <div class="sp"></div>
   <a class="tbtn opt" id="btnBriefing" href="../" title="BRIEFING — 브리핑 덱(../)으로 돌아가기">← <span class="lbl">BRIEFING</span></a>
   <a class="tbtn em" id="btn3d" href="../../iwap/" target="_blank" rel="noopener" title="💧 IWAP 열기 — 새 탭으로 열기 (../../iwap/)">💧 <span class="lbl">IWAP 열기</span><span class="lbl-xs">IWAP</span></a>
-  <a class="tbtn cy" id="btnPptx" href="./IWAP_사용설명서_3장.pptx" download title="3장 사용설명서 PPTX 다운로드 — IWAP_사용설명서_3장.pptx">⬇ <span class="lbl">PPTX 다운로드</span><span class="lbl-xs">PPTX</span></a>
+  <a class="tbtn cy" id="btnPptx" href="./IWAP_사용설명서_5장.pptx" download title="5장 사용설명서 PPTX 다운로드 — IWAP_사용설명서_5장.pptx">⬇ <span class="lbl">PPTX 다운로드</span><span class="lbl-xs">PPTX</span></a>
   <button class="tbtn opt" id="btnZoom" type="button" title="현재 슬라이드 확대 보기 (Z)">🔍 <span class="lbl">확대</span></button>
   <button class="tbtn" id="btnFs" type="button" title="전체화면 (F)">⛶ <span class="lbl">전체화면</span> <kbd>F</kbd></button>
   <button class="tbtn" id="btnHelp" type="button" title="키보드 도움말">?</button>
@@ -192,16 +192,24 @@ img{display:block;}
 <main id="viewport">
 <div id="stage">
 
-  <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="1장 IWAP 개요 · 접속·잠금 · 16개 탭 화면 구조 — 클릭하면 확대">
-    <img src="./assets/slide-1.webp" alt="1장 — IWAP 개요·접속·화면 구조: HF 폐수처리장 200 m³/day 물리화학 6공정, 37센서, 운영일지 7,744건/352일, 자가측정 282건, 설비 37/74대, env 포털(ADMIN·DP2 접근) → 개발자 모드는 버전 배지 v3.10 두 번 탭 → PIN 0001, 상단 바(통합 업로드·폐수처리시설 현황·음성 경보·테마·다시 계산·Portal HOME), 16개 탭 지도(관제 4·예측·진단 5·검증·데이터 4·설비·개발자 3), 데이터 표기 규칙" draggable="false">
+  <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="1장 표지 & 한눈에 보기 — IWAP 사용설명서 개요·접속 주소·5장 목차 — 클릭하면 확대">
+    <img src="./assets/slide-1.webp" alt="1장 표지 & 한눈에 보기 — IWAP 사용설명서(폐수처리 AI 통합 관제 · 16:9 HMI 실무 가이드, 5장 구성). 딥 포레스트 & 틸 16:9 HMI 실제 화면, 무설비 도입·3초 내 이상 위치 식별·PC·모바일·오프라인, Advisory Only, 접속 주소(env 시연용 / env7 ADMIN), 5장 목차." draggable="false">
   </section>
 
-  <section class="slide" data-no="2" tabindex="0" role="button" aria-label="2장 주요 실무 사용법 — 통합 업로드 · 3D 관제 · 방류수 TOC 예측 · IES 10종 — 클릭하면 확대">
-    <img src="./assets/slide-2.webp" alt="2장 — 주요 실무 사용법: 통합 업로드(폐수일지·SCADA / 자가측정·외주수질 / 설비이력·진동·열화상 자동 판별), 3D 관제(IDT 디지털 트윈·4시점·8공정 뷰·레이어·투명도·투어·품질·관제음·2.5D 등각 폴백), 방류수 TOC 예측(η·EWMA·+1h~+24h·MA5·역산 한계 유입 TOC·LIVE 연동), IES 사고 시뮬레이션 10종과 핵심 조치 1·2·3(수동 SOP), 관제 음성 11종, 외주수질·진단·이력·검증·설비이력·실시간·기준값·개발자 모드" draggable="false">
+  <section class="slide" data-no="2" tabindex="0" role="button" aria-label="2장 통합 관제 화면 — 16:9 HMI 4영역 한눈에 보기 & 데이터 신뢰 배지 — 클릭하면 확대">
+    <img src="./assets/slide-2.webp" alt="2장 통합 관제 화면 구성 & 데이터 구분 — 딥 포레스트 & 틸 16:9 HMI 4영역(좌 21% 설비·수집·수질 / 중앙 53% 3D 디지털 트윈·Process Overview / 우 26% 통합 알람·AI 핵심·약품 4기 / 하단 실측 트렌드·이벤트), 데이터 신뢰 배지 MEASURED 실측 · SNAPSHOT 업로드 스냅샷 · SCHEMATIC 3D 도식 · AI ESTIMATE AI 추정 — 가짜 LIVE 없음." draggable="false">
   </section>
 
-  <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3장 보고서·내보내기 — 현장 활용 · 주의사항 · 연계 포인트 — 클릭하면 확대">
-    <img src="./assets/slide-3.webp" alt="3장 — 보고서·내보내기·현장 활용·주의·연계: 보고서(일일·주간·월간 → 보고서 생성 → A4 인쇄·공개 리포트 HTML·엑셀), 데이터·백업(엑셀·CSV·수기 입력·JSON 백업), 발표 모드(폐수처리시설 현황), 현장 비상조치(큰 글씨 1·2·3 카드·2D 도해·조치 크게 보기), 현장 활용 5단계, 주의·제약(Advisory Only·데이터 출처 표기·CimonD 로컬 수집기 127.0.0.1:8080·3D 도식 배치·0001·ADMIN/DP2), 연계 포인트(E-ENGINE LIGHT BRIDGE·IWAP–IRP 3단계 연계는 미구현 향후 과제)" draggable="false">
+  <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3장 3D 디지털 트윈 — 4개 시점으로 보고, 클릭하면 인스펙터 — 클릭하면 확대">
+    <img src="./assets/slide-3.webp" alt="3장 3D 디지털 트윈 · 4개 시점 · Process Overview — 전체 조감(OV) · 공정 포커스(PR) · 설비 근접(EQ) · 센서 위치(SN, 핀 14개), 설비 클릭 → 우측 인스펙터 즉시 연동, EWMA 이상 설비 마커(Amber/Red — S-1105·D-1701 near), PC 1280px↑ · 모바일 390px · 오프라인 IWAP_크롬실행.bat, 2.5D 등각 폴백, 3D 도식 고지." draggable="false">
+  </section>
+
+  <section class="slide" data-no="4" tabindex="0" role="button" aria-label="4장 AI 이상예지 13+1종 & 실데이터 입력 가이드 — 클릭하면 확대">
+    <img src="./assets/slide-4.webp" alt="4장 AI 이상예지 13+1종 & 실데이터 입력 가이드 — 「지금 먼저 볼 것」 AI 핵심 1~2건 카드 클릭 → 3D·인스펙터 연동, 단계별 진단 엔진 가동 기준(1~11점 규칙 기반 → 12점+ EWMA α 0.3·도달시간·물질수지·충격부하·중화 지연 → 24점+ Isolation Forest), 이상예지 시나리오 13+1종(기본 13종 + TMS 기준 초과 1종), 실데이터 입력 4가지(엑셀·CSV·PDF 통합 업로드 / CimonD 로컬 수집기 127.0.0.1:8080/api/live / 수기 입력·JSON 백업 / 12-29 법적일지 참고 탭)." draggable="false">
+  </section>
+
+  <section class="slide" data-no="5" tabindex="0" role="button" aria-label="5장 출근 후 5분 점검 루틴 & 현장 대응·백업 — 클릭하면 확대">
+    <img src="./assets/slide-5.webp" alt="5장 출근 후 5분 점검 루틴 & 현장 대응·백업 — ① 대시보드·AI 핵심 ② 3D 마커·센서 위치 ③ 약품 4기 잔량·12-29 일지 대조 ④ 이상 시 IRP 위험성평가·LOTO 연계 ⑤ 백업·기록 저장, 저장 범위 env(시연용) vs env7(전체본) — 브라우저 localStorage·IndexedDB 저장, 자주 묻는 Q&A 4건, Advisory Only." draggable="false">
   </section>
 
 </div>
@@ -210,14 +218,14 @@ img{display:block;}
 <footer id="bottombar">
   <button class="nav" id="btnPrev" type="button">◀ 이전</button>
   <div id="dots"></div>
-  <span id="counter">01 / 03</span>
-  <span class="ver-badge" id="env-deck-ver" title="BRIEFING MANUAL 3P" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">3P</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
+  <span id="counter">01 / 05</span>
+  <span class="ver-badge" id="env-deck-ver" title="BRIEFING MANUAL 5P" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">5P</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
   <button class="nav" id="btnNext" type="button">다음 ▶</button>
 </footer>
 
 <div id="zoom" role="dialog" aria-modal="true" aria-label="슬라이드 확대 보기" aria-hidden="true">
   <div class="zm-bar">
-    <span class="zm-ttl"><b id="zmNo">1 / 3</b><span id="zmName">IWAP 개요 · 접속·잠금 · 16개 탭 화면 구조</span><small id="zmSize">100% = 2000×1125 원본</small></span>
+    <span class="zm-ttl"><b id="zmNo">1 / 5</b><span id="zmName">표지 & 한눈에 보기 — IWAP 사용설명서</span><small id="zmSize">100% = 2000×1125 원본</small></span>
     <span class="zm-sp"></span>
     <button class="zm-btn em" id="zmActual" type="button" title="화면 맞춤 ↔ 100% 원본 크기 (Z)">🔍 100% 원본 크기</button>
     <button class="zm-btn x" id="zmPrev" type="button" aria-label="이전 슬라이드">◀</button>
@@ -234,7 +242,7 @@ img{display:block;}
     <table>
       <tr><td>← → / Space</td><td>이전 · 다음 슬라이드</td></tr>
       <tr><td>Home / End</td><td>첫 · 마지막 슬라이드</td></tr>
-      <tr><td>1 ~ 3</td><td>슬라이드 바로 이동</td></tr>
+      <tr><td>1 ~ 5</td><td>슬라이드 바로 이동</td></tr>
       <tr><td>클릭 / Z</td><td>확대 보기 (화면 맞춤 ↔ 100% 원본 크기)</td></tr>
       <tr><td>F</td><td>전체화면</td></tr>
       <tr><td>P</td><td>인쇄 / PDF 저장</td></tr>
@@ -265,7 +273,7 @@ img{display:block;}
   var zmActual = document.getElementById('zmActual');
   var zoomOpen = false, zoomActual = false;
 
-  var NAMES = ['IWAP 개요 · 접속·잠금 · 16개 탭 화면 구조', '주요 실무 사용법 — 통합 업로드 · 3D 관제 · 방류수 TOC 예측 · IES 10종', '보고서·내보내기 — 현장 활용 · 주의사항 · 연계 포인트'];
+  var NAMES = ['표지 & 한눈에 보기 — IWAP 사용설명서', '통합 관제 화면 구성 & 데이터 구분', '3D 디지털 트윈 — 4개 시점 · Process Overview', 'AI 이상예지 13+1 & 실데이터 입력', '출근 후 5분 점검 루틴 & 현장 대응·백업'];
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function fit(){

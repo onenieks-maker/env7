@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M11 6h10M12.5 6v5.4L7.4 22a3.6 3.6 0 0 0 3.3 5h10.6a3.6 3.6 0 0 0 3.3-5l-5.1-10.6V6' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>SUVIOL E-ENGINE 사용설명서 — 3장 매뉴얼 (개요·접속·권한 | 실무 사용법 | 아웃풋·연계)</title>
+<title>E-ENGINE 사용설명서 — 7장 매뉴얼 (개요 | Command Center | 6대 영역·실데이터 | 3D·인스펙터 | 안전작업 5단계 | 일정·동기화 | 5분 루틴·FAQ)</title>
 <style>
 /* ══════════════════════════════════════════════════════════════
-   SUVIOL E-ENGINE 사용설명서 — 마곡 토탈 엔진 3장 매뉴얼 — 3장 사용설명서 PPT (BRIEFING)
+   E-ENGINE 사용설명서 — 마곡 토탈 엔진 7장 매뉴얼 — 7장 사용설명서 PPT (BRIEFING · 수비올 공식 양식)
    · 1280×720 논리 캔버스(16:9)를 화면에 맞게 transform:scale
    · 키보드 ←/→ · 버튼 · 모바일 스와이프 · 클릭 확대(100% 원본)
-   · E-ENGINE 열기 열기(../../e-engine/) · ⬇ PPTX 다운로드(SUVIOL_E-ENGINE_사용설명서_3장.pptx)
+   · E-ENGINE 열기(../../e-engine/) · ⬇ PPTX 다운로드(E-ENGINE_사용설명서_7장.pptx)
    ══════════════════════════════════════════════════════════════ */
 :root{
   --bg:#0a1020; --card:#13203c; --card2:#18294b; --line:#2a3d66; --line2:#334a77;
@@ -50,7 +50,7 @@ img{display:block;}
   padding:0 4px;line-height:14px;background:#0c1730;}
 .lbl-xs{display:none;}
 #progress{position:fixed;left:0;top:var(--topH);height:2px;background:linear-gradient(90deg,var(--emer),var(--cyan));z-index:41;
-  width:33.3%;transition:width .25s ease;}
+  width:14.3%;transition:width .25s ease;}
 
 /* ── 무대 (16:9) ─────────────────────────────────────── */
 #viewport{position:fixed;left:0;right:0;top:var(--topH);bottom:var(--botH);overflow:hidden;
@@ -177,12 +177,12 @@ img{display:block;}
   <a class="tbtn home" href="../../" title="Portal HOME — JuGu 업무 포털로 돌아가기">🏠 <span class="lbl">Portal HOME</span></a>
   <div class="brand">
     <div class="mark">EE</div>
-    <div class="ttl">SUVIOL E-ENGINE 사용설명서 — 마곡 토탈 엔진 3장 매뉴얼<small>① 개요·접속·권한·17개 모듈  ② 통합 업로드·3D 토탈 뷰·작업통제 5단계  ③ 현황 브리핑·백업·시스템 센터·LIGHT BRIDGE</small></div>
+    <div class="ttl">E-ENGINE 사용설명서 — 마곡 토탈 엔진 7장 매뉴얼<small>① 표지·한눈에 보기  ② PC Command Center  ③ 6대 영역·실데이터 5종  ④ 3D·설비 인스펙터  ⑤ 안전작업 5단계  ⑥ 공사·정비 일정·저장  ⑦ 5분 루틴·FAQ</small></div>
   </div>
   <div class="sp"></div>
   <a class="tbtn opt" id="btnBriefing" href="../" title="BRIEFING — 브리핑 덱(../)으로 돌아가기">← <span class="lbl">BRIEFING</span></a>
   <a class="tbtn em" id="btn3d" href="../../e-engine/" target="_blank" rel="noopener" title="🧊 SUVIOL E-ENGINE 열기 — 새 탭으로 열기 (../../e-engine/)">🧊 <span class="lbl">E-ENGINE 열기</span><span class="lbl-xs">E-ENGINE</span></a>
-  <a class="tbtn cy" id="btnPptx" href="./SUVIOL_E-ENGINE_사용설명서_3장.pptx" download title="3장 사용설명서 PPTX 다운로드 — SUVIOL_E-ENGINE_사용설명서_3장.pptx">⬇ <span class="lbl">PPTX 다운로드</span><span class="lbl-xs">PPTX</span></a>
+  <a class="tbtn cy" id="btnPptx" href="./E-ENGINE_사용설명서_7장.pptx" download title="7장 사용설명서 PPTX 다운로드 — E-ENGINE_사용설명서_7장.pptx">⬇ <span class="lbl">PPTX 다운로드</span><span class="lbl-xs">PPTX</span></a>
   <button class="tbtn opt" id="btnZoom" type="button" title="현재 슬라이드 확대 보기 (Z)">🔍 <span class="lbl">확대</span></button>
   <button class="tbtn" id="btnFs" type="button" title="전체화면 (F)">⛶ <span class="lbl">전체화면</span> <kbd>F</kbd></button>
   <button class="tbtn" id="btnHelp" type="button" title="키보드 도움말">?</button>
@@ -192,16 +192,32 @@ img{display:block;}
 <main id="viewport">
 <div id="stage">
 
-  <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="1장 SUVIOL E-ENGINE 개요 · 접속·권한 · 17개 모듈 구조 — 클릭하면 확대">
-    <img src="./assets/slide-1.webp" alt="1장 — SUVIOL E-ENGINE 개요·접속·권한·전체 모듈 구조: 마곡 DP2 토탈 엔진 1.0.0, 6대 담당 영역(수질·대기·UT·가스 및 질소·화학물질·폐기물), env 포털 ADMIN 로그인 → 잠금 비밀번호 0001, 권한 3단계(ADMIN·OPERATOR·VIEWER), 17개 모듈(홈·현황 브리핑·통합 업로드·현황·백업·위험성평가·ONE WORK·SMART TBM·WORK PERMIT·LOTO 7단계·CAPA·폐수·가스·층별 도면·약품탱크·화학물질·대기·UT·LIGHT BRIDGE), 홈 화면 흐름" draggable="false">
+  <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="1장 표지 & 한눈에 보기 — E-ENGINE 사용설명서 개요·접속 주소·7장 목차 — 클릭하면 확대">
+    <img src="./assets/slide-1.webp" alt="1장 표지 & 한눈에 보기 — E-ENGINE 사용설명서(마곡 사업장 6대 환경·안전 분야 통합 관제 · 7장 실무 가이드). Deep Space Command Center 실제 화면, 6대 분야 통합·3D 디지털 트윈·안전작업 통제 5단계, Advisory Only, 접속 주소(env 시연용 / env7 ADMIN), 7장 목차." draggable="false">
   </section>
 
-  <section class="slide" data-no="2" tabindex="0" role="button" aria-label="2장 주요 실무 사용법 — 통합 업로드 · 3D 마곡 토탈 뷰 · 작업통제 5단계 — 클릭하면 확대">
-    <img src="./assets/slide-2.webp" alt="2장 — 주요 실무 사용법: 통합 업로드 10종 자동 판별·자동 매핑(se_ee_override_v1), 3D 마곡 토탈 뷰(구역 탭 7개·드래그 회전·투어·품질·관제음·18 설비 상태 칩·설비 검색 → 3D로 보기), 작업통제 5단계(ONE WORK → SMART TBM → WORK PERMIT 5대 Safety Rules → LOTO 7단계 → CAPA), 위험성평가·폐수·가스·약품탱크·층별 도면·화학물질·대기·UT·현황·점검·백업 요약" draggable="false">
+  <section class="slide" data-no="2" tabindex="0" role="button" aria-label="2장 PC Command Center — Deep Space 한 화면 지휘 — 클릭하면 확대">
+    <img src="./assets/slide-2.webp" alt="2장 PC Command Center 화면 구성 — Deep Space 지휘 레이아웃(Top Bar 63px · 좌측 레일 176px · 중앙 3D 스테이지 · 우측 Intelligence 332px · 하단 KPI·일정), 업무 그룹 탭 구조(홈 + 통합 관제·환경 운영·안전·작업·데이터·시스템 + 실험실 공사정비, 18개 모듈), 100vh 한 화면 지휘." draggable="false">
   </section>
 
-  <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3장 리포트·내보내기(아웃풋) — 현황 브리핑 · 백업/복원 · 시스템 센터 · 연계 — 클릭하면 확대">
-    <img src="./assets/slide-3.webp" alt="3장 — 리포트·내보내기(아웃풋)·현장 활용·주의·연계: 현황 브리핑(인쇄/PDF·요약 복사), 현황·점검·백업(JSON 백업·복원·현황 스냅샷 HTML), 시스템 센터 7대 독립 모듈(무결성·권한·감사 로그·3D 격리·백업·복구·성능·자체 진단), LIGHT BRIDGE 6링크, 현장 활용 4단계, 주의·제약(Advisory Only·localStorage·0001 세션 잠금·3D 도식 배치), 연계 포인트(IRP·IWAP·EIS·AI RULES·E-SUPERVISION)" draggable="false">
+  <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3장 6대 환경·안전 영역 & 최신 실데이터 5종 — 클릭하면 확대">
+    <img src="./assets/slide-3.webp" alt="3장 6대 환경·안전 영역 & 최신 실데이터 5종 — 대기·폐수·UT·가스·화학물질·폐기물 6대 영역, 2026-12-29 법적일지·점검(폐수 발생·배출 30/39 m³/일 · 대기 방지시설 5기 · UT 냉동기 600 kWh · 가스감지기 113/113 정상 · 가스용기 충전기한초과 7기), 안전밸브 18개소·LOTO 함 6개소, 8개 영역 상태판(정상 3·주의 3·위험 2)." draggable="false">
+  </section>
+
+  <section class="slide" data-no="4" tabindex="0" role="button" aria-label="4장 3D 디지털 트윈 & 설비 인스펙터 — 클릭하면 확대">
+    <img src="./assets/slide-4.webp" alt="4장 3D 디지털 트윈 & 설비 인스펙터 — 3D 마곡 토탈 뷰(6구역), 3D 클릭 → 우측 구역·설비 인스펙터 즉시 연동, 2D CAD 층별 도면(W1동 6F~B2F, 활성 고유 항목 319·키포인트 26·폐수 배관 79·유해화학물질 55, 레이어 토글 13종), 3D 개략 배치 모델 고지, 2D 폴백." draggable="false">
+  </section>
+
+  <section class="slide" data-no="5" tabindex="0" role="button" aria-label="5장 안전작업 통제 5단계 워크플로우 — 클릭하면 확대">
+    <img src="./assets/slide-5.webp" alt="5장 안전작업 통제 5단계 워크플로우 — ONE WORK → SMART TBM → WORK PERMIT → LOTO 7단계 → CAPA, LOTO 7단계 체크리스트와 LOTO 함 6개소, 열린 CAPA 4건(CAPA-2026-001~004), 5대 Safety Rules(밀폐·정비·케미컬·고소·장비)." draggable="false">
+  </section>
+
+  <section class="slide" data-no="6" tabindex="0" role="button" aria-label="6장 공사·정비 일정표 & 저장·동기화 — 클릭하면 확대">
+    <img src="./assets/slide-6.webp" alt="6장 공사·정비 일정표 & 저장·동기화 — 월별 일정 현황(2026년 12월, 실험실 공사·정비 + CAPA 기한 + ONE WORK), 실험실 공사·정비 등록·수정·삭제(2단계 확인)·되돌리기(별도 키 se_ee_labmaint_v1), 저장 범위 env(기기 로컬) vs env7(Supabase env_app_state · app=e-engine 클라우드 동기화), JSON 백업·복원, 클라우드 동기화 버튼." draggable="false">
+  </section>
+
+  <section class="slide" data-no="7" tabindex="0" role="button" aria-label="7장 출근 후 5분 활용 루틴 & FAQ — 클릭하면 확대">
+    <img src="./assets/slide-7.webp" alt="7장 출근 후 5분 활용 루틴 & FAQ — 홈 Command Center 우선 알람 → 현황 브리핑 10초 요약 → 3D·층별 도면 위치 대조 → 안전작업 통제 5단계 등록 → 연계 확인·기록 저장, IWAP·IRP·LIGHT BRIDGE·시스템 센터 연계, FAQ 4건(GitHub 재배포 시 데이터 보존, env vs env7, 잠금 0001·로그인, 3D 2D 폴백), Advisory Only." draggable="false">
   </section>
 
 </div>
@@ -210,14 +226,14 @@ img{display:block;}
 <footer id="bottombar">
   <button class="nav" id="btnPrev" type="button">◀ 이전</button>
   <div id="dots"></div>
-  <span id="counter">01 / 03</span>
-  <span class="ver-badge" id="env-deck-ver" title="BRIEFING MANUAL 3P" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">3P</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
+  <span id="counter">01 / 07</span>
+  <span class="ver-badge" id="env-deck-ver" title="BRIEFING MANUAL 7P" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">7P</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
   <button class="nav" id="btnNext" type="button">다음 ▶</button>
 </footer>
 
 <div id="zoom" role="dialog" aria-modal="true" aria-label="슬라이드 확대 보기" aria-hidden="true">
   <div class="zm-bar">
-    <span class="zm-ttl"><b id="zmNo">1 / 3</b><span id="zmName">SUVIOL E-ENGINE 개요 · 접속·권한 · 17개 모듈 구조</span><small id="zmSize">100% = 2000×1125 원본</small></span>
+    <span class="zm-ttl"><b id="zmNo">1 / 7</b><span id="zmName">표지 & 한눈에 보기 — E-ENGINE 사용설명서</span><small id="zmSize">100% = 2000×1125 원본</small></span>
     <span class="zm-sp"></span>
     <button class="zm-btn em" id="zmActual" type="button" title="화면 맞춤 ↔ 100% 원본 크기 (Z)">🔍 100% 원본 크기</button>
     <button class="zm-btn x" id="zmPrev" type="button" aria-label="이전 슬라이드">◀</button>
@@ -234,7 +250,7 @@ img{display:block;}
     <table>
       <tr><td>← → / Space</td><td>이전 · 다음 슬라이드</td></tr>
       <tr><td>Home / End</td><td>첫 · 마지막 슬라이드</td></tr>
-      <tr><td>1 ~ 3</td><td>슬라이드 바로 이동</td></tr>
+      <tr><td>1 ~ 7</td><td>슬라이드 바로 이동</td></tr>
       <tr><td>클릭 / Z</td><td>확대 보기 (화면 맞춤 ↔ 100% 원본 크기)</td></tr>
       <tr><td>F</td><td>전체화면</td></tr>
       <tr><td>P</td><td>인쇄 / PDF 저장</td></tr>
@@ -265,7 +281,7 @@ img{display:block;}
   var zmActual = document.getElementById('zmActual');
   var zoomOpen = false, zoomActual = false;
 
-  var NAMES = ['SUVIOL E-ENGINE 개요 · 접속·권한 · 17개 모듈 구조', '주요 실무 사용법 — 통합 업로드 · 3D 마곡 토탈 뷰 · 작업통제 5단계', '리포트·내보내기(아웃풋) — 현황 브리핑 · 백업/복원 · 시스템 센터 · 연계'];
+  var NAMES = ['표지 & 한눈에 보기 — E-ENGINE 사용설명서', 'PC Command Center 화면 구성', '6대 환경·안전 영역 & 최신 실데이터 5종', '3D 디지털 트윈 & 설비 인스펙터', '안전작업 통제 5단계 워크플로우', '공사·정비 일정표 & 저장·동기화', '출근 후 5분 활용 루틴 & FAQ'];
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function fit(){
