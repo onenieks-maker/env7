@@ -354,7 +354,7 @@
   .folder-tab.brief[aria-selected="true"] .tab-flag { color: #86efac; }
   .folder-tab.brief[aria-selected="true"] .tab-flag i { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px rgba(52,211,153,0.8); }
 
-  /* ── BRIEFING 패널 — 5개 덱 카드 (① IWAP 사용설명서 5장 ② E-ENGINE 사용설명서 7장 ③ 스크러버 요약 1장 ④ LOTO 9장 ⑤ 2027 위험성평가 근무자 교육 10장) ── */
+  /* ── BRIEFING 패널 — 6개 덱 카드 (① Zero-Cost IWAP 홍보 7장 ② IWAP 사용설명서 5장 ③ E-ENGINE 사용설명서 7장 ④ 스크러버 요약 1장 ⑤ LOTO 9장 ⑥ 2027 위험성평가 근무자 교육 10장) ── */
   ul.cards.brief-stack { grid-template-columns: 1fr; gap: 10px; }
   a.card.brief-card { padding: 16px 16px 16px 16px; gap: 15px; }
   a.card.brief-card:hover { border-color: rgba(52,211,153,0.5); }
@@ -378,6 +378,9 @@
   a.card.brief-card.ir { border-color: rgba(96,165,250,0.34); }
   a.card.brief-card.ir .ico { color: #93c5fd; background: linear-gradient(160deg, rgba(96,165,250,0.16), rgba(13,25,44,0.55) 74%); border-color: rgba(96,165,250,0.36); }
   a.card.brief-card.ir .txt .chips i { border-color: rgba(96,165,250,0.28); background: rgba(96,165,250,0.07); color: #a5cdff; }
+  a.card.brief-card.zc { border-color: rgba(52,211,153,0.34); }
+  a.card.brief-card.zc .ico { color: #34d399; background: linear-gradient(160deg, rgba(52,211,153,0.16), rgba(13,25,44,0.55) 74%); border-color: rgba(52,211,153,0.40); }
+  a.card.brief-card.zc .txt .chips i { border-color: rgba(52,211,153,0.28); background: rgba(52,211,153,0.07); color: #8fe9c4; }
   ul.cards.brief-stack > li.brief-row { gap: 10px; align-items: stretch; }
   ul.cards.brief-stack > li.brief-row > a.card.brief-card { flex: 1 1 auto; width: auto; min-width: 0; }
   a.brief-demo { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -1077,7 +1080,7 @@
         </span>
         <span class="tab-flag" aria-hidden="true"><i></i>ACTIVE</span>
       </button>
-      <button class="folder-tab brief" type="button" role="tab" id="tab-briefing" aria-controls="panel-briefing" aria-selected="false" data-tab="briefing" aria-label="BRIEFING 탭 — IWAP 사용설명서 5장 · E-ENGINE 사용설명서 7장 · 스크러버 약품 1장 요약 · LOTO 안전교육 9장 · 2027년 위험성 정기평가 근무자 안전교육 10장">
+      <button class="folder-tab brief" type="button" role="tab" id="tab-briefing" aria-controls="panel-briefing" aria-selected="false" data-tab="briefing" aria-label="BRIEFING 탭 — Zero-Cost IWAP 홍보 7장 · IWAP 사용설명서 5장 · E-ENGINE 사용설명서 7장 · 스크러버 약품 1장 요약 · LOTO 안전교육 9장 · 2027년 위험성 정기평가 근무자 안전교육 10장">
         <span class="tab-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" focusable="false">
             <rect x="3" y="4" width="18" height="12" rx="1.8" stroke="currentColor" stroke-width="1.5"/>
@@ -1088,9 +1091,9 @@
         <span class="tab-txt">
           <span class="tab-kicker">02 · PRESENTATION · BRIEFING</span>
           <strong>BRIEFING</strong>
-          <span class="tab-desc">IWAP 5장·E-ENGINE 7장·매뉴얼</span>
+          <span class="tab-desc">Zero-Cost 7장·매뉴얼 2종</span>
         </span>
-        <span class="tab-flag" aria-hidden="true"><i></i>5 DECKS</span>
+        <span class="tab-flag" aria-hidden="true"><i></i>6 DECKS</span>
       </button>
     </div>
 
@@ -1220,12 +1223,24 @@
   <section class="panel" id="panel-briefing" role="tabpanel" aria-labelledby="tab-briefing" hidden>
     <div class="panel-head">
       <div class="panel-title">
-        <span class="panel-kicker">BRIEFING · PRESENTATION DECKS · 01 — 05</span>
-        <h2>IWAP 사용설명서 5장 · E-ENGINE 사용설명서 7장 · 스크러버 약품 1장 요약 · LOTO 안전교육 · 2027 위험성평가 근무자 교육</h2>
+        <span class="panel-kicker">BRIEFING · PRESENTATION DECKS · 01 — 06</span>
+        <h2>Zero-Cost IWAP 홍보 7장 · IWAP 사용설명서 5장 · E-ENGINE 사용설명서 7장 · 스크러버 약품 1장 요약 · LOTO 안전교육 · 2027 위험성평가 근무자 교육</h2>
       </div>
-      <p class="panel-meta">MANUAL IWAP 5P · E-ENGINE 7P · SCRUBBER 1P·3D · LOTO 9 · RISK 2027 10</p>
+      <p class="panel-meta">PROMO Zero-Cost 7P · MANUAL IWAP 5P · E-ENGINE 7P · SCRUBBER 1P·3D · LOTO 9 · RISK 2027 10</p>
     </div>
     <ul class="cards brief-stack">
+      <li>
+        <a class="card brief-card zc" id="link-iwap-zerocost" href="./briefing/iwap-zerocost-7p/" aria-label="Zero-Cost IWAP 홍보 7장 피치덱 열기 — 웹 슬라이드 7장 · PPTX 다운로드">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M13 2.5 5.5 13.2h5.2L9.6 21.5 18 10.4h-5.3L13 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+          <div class="txt">
+            <strong>⚡ Zero-Cost IWAP 홍보 <span class="full">(7장 피치덱 · 딥 포레스트 &amp; 틸)</span></strong>
+            <span class="desc">추가 설비·구독료 없이 시작하는 폐수처리 AI 통합 관제 — Why Now · 16:9 HMI·3D 트윈 · AI 13+1 · 도입 로드맵 · 시연</span>
+            <span class="chips"><i>7 Slides</i><i>Zero-Cost</i><i>PPTX</i></span>
+          </div>
+          <span class="brief-new" aria-hidden="true">NEW · 홍보 7장</span>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
       <li>
         <a class="card brief-card sc" id="link-iwap-manual" href="./briefing/iwap-manual/" aria-label="IWAP 사용설명서 5장 매뉴얼 열기 — 웹 슬라이드 5장 · PPTX 다운로드">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17.5H7.5A2.5 2.5 0 0 0 5 22V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 19.5A2.5 2.5 0 0 1 7.5 17H19" stroke="currentColor" stroke-width="1.5"/><path d="M9 6.5h6M9 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
