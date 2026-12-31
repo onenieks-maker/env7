@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════════════════
    env7 하위 페이지 인증 가드 (2026-12-30 · env7 전체본 전용)
    · GitHub Pages(onenieks-maker.github.io/env7/…)로 직접 URL 접속할 때
-     Supabase 세션(suviol.env.auth.v1 · 대문 /env7/ 로그인 = ADMIN / ADMIN1)을 서버에서 검증한다.
+     Supabase 세션(suviol.env.auth.v1 · 대문 /env7/ 관리자 계정 로그인)을 서버에서 검증한다.
    · localStorage 의 expires_at · user.email 은 위조 가능하므로 신뢰하지 않고,
      Supabase Auth `/auth/v1/user` 에 access_token 으로 실제 사용자 조회(GET)한
      서버 응답의 email 로만 ADMIN / DP2 권한을 판정한다.

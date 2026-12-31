@@ -7,10 +7,10 @@
 
 ## 로그인
 
-- 대문(`/env7/`)에서 **아이디 `ADMIN` / 비밀번호 `ADMIN1`** 을 입력하면 전체 앱이 열립니다.
+- 대문(`/env7/`)은 **관리자 계정 로그인**이 필요합니다. 계정과 비밀번호는 운영 관리자만 관리하며, 저장소 문서에는 적지 않습니다.
 - 대문은 Supabase 실운영 인증(`suviol-env`)입니다. 로그인하지 않으면 하위 페이지(`/env7/iwap/` 등)는
   `assets/env-auth-guard.js` 가 즉시 `/env7/` 대문으로 되돌립니다(fail-closed).
-- 각 모듈의 기존 PIN 잠금(E-ENGINE 0001 · E-SUPERVISION 0011 · AI RULES 0001 등)은 기존과 동일하게 유지됩니다.
+- 각 모듈의 기존 PIN 잠금(E-ENGINE · E-SUPERVISION · AI RULES)은 기존과 동일하게 유지됩니다. 잠금 번호는 각 모듈 안내를 따릅니다.
 
 ## 구성
 

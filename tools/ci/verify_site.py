@@ -211,6 +211,17 @@ def main():
             txt = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
             for m in SECRET_RE.findall(txt): secret_hits.append('%s:%s...' % (rel, m[:8]))
     ok(not secret_hits, 'API 키·토큰 노출 0 %s' % (secret_hits[:3] if secret_hits else ''))
+    # 3-1) 공개 문서·인증 가드 주석의 구 평문 자격증명 문구 잔존 없음 (2027-01-01)
+    #      (문자열은 검사기가 다시 노출하지 않도록 분할 조립한다)
+    _old_cred = 'ADMIN' + '1'
+    _cred_hits = []
+    for _rel in ('README.md', 'assets/env-auth-guard.js'):
+        _txt = open(os.path.join(ROOT, _rel), encoding='utf-8', errors='replace').read()
+        if _old_cred in _txt or re.search(r'(?:아이디|비밀번호)[^\n]{0,12}`?ADMIN`?', _txt):
+            _cred_hits.append(_rel)
+    _readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8', errors='replace').read()
+    ok(not _cred_hits and '관리자 계정 로그인' in _readme and '관리자 계정 로그인' in open(os.path.join(ROOT, 'assets/env-auth-guard.js'), encoding='utf-8', errors='replace').read(),
+       '공개 문서·인증 가드 주석: 평문 자격증명 안내 제거 · 관리자 계정 로그인 안내로 교체 %s' % _cred_hits[:2])
     _portal = open(os.path.join(ROOT, 'index.html'), encoding='utf-8', errors='replace').read()
     ok('type="password"' in _portal and 'id="gate-code"' in _portal and 'id="gate-id"' in _portal and 'id="gate-err"' in _portal
        and 'id="gate-form"' in _portal and 'id="gate-submit"' in _portal
