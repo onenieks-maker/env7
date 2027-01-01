@@ -391,9 +391,11 @@ def main():
        'BRIEFING 홍보 8장: IWAP 시연 링크·공용 편집기 연결')
     ok(all(t in _zc for t in ('Zero-Cost IWAP', 'Advisory Only', '13+1', 'EWMA', 'Isolation Forest',
                               'MEASURED', 'SNAPSHOT', 'SCHEMATIC', 'AI ESTIMATE',
-                              'onenieks-maker.github.io/env/iwap/', 'LG 검토용 HMI', '설비 모델 뷰 8종',
+                              'onenieks-maker.github.io/env/iwap/', '엔터프라이즈 HMI 5대 요소', '설비 모델 뷰 8종',
                               'envRealityKit', 'PMREM', 'iwap_collector_url_v1', 'BL-1601A', '4색 배색')),
-       'BRIEFING 홍보 8장: 핵심 사실 표기(Zero-Cost · Advisory Only · 13+1 · EWMA · Isolation Forest · 신뢰 배지 4종 · LG 검토용 HMI 5대 요소 · 설비 모델 뷰 8종 · 4색 배색 · 시연 링크)')
+       'BRIEFING 홍보 8장: 핵심 사실 표기(Zero-Cost · Advisory Only · 13+1 · EWMA · Isolation Forest · 신뢰 배지 4종 · 엔터프라이즈 HMI 5대 요소 · 설비 모델 뷰 8종 · 4색 배색 · 시연 링크)')
+    ok(all(t not in _zc for t in ('LG', 'LG전자', '엘지', '검토용')) and all(t not in portal for t in ('LG 검토용', 'LG전자 검토용')),
+       'BRIEFING 홍보 8장: 고객사·검토용 문구(LG·LG전자·검토용) 미노출(뷰어·포털)')
     ok(all(t not in _zc for t in ('ADMIN', '수비올', 'SUVIOL', '0001', '12qw', '실제 현장 아님')),
        'BRIEFING 홍보 8장: 민감 표기(ADMIN·회사명·비밀번호) · 부정 문구 미노출')
     ok('id="link-iwap-zerocost"' in portal and 'href="./briefing/iwap-zerocost/"' in portal
@@ -406,6 +408,8 @@ def main():
        and not os.path.exists(os.path.join(ROOT, 'briefing/assets/IWAP_ZeroCost_홍보시연_영상.mp4')),
        'BRIEFING 정리: 구 3장 매뉴얼(IRP)·IWAP 10장 덱·E-ENGINE 7장 덱·카드 완전 삭제(공용 편집기 자산은 보존)')
     bh = H('briefing/index.html')
+    ok('LG 검토용' not in bh and 'LG전자 검토용' not in bh,
+       'BRIEFING 홍보 8장: BRIEFING 목록 카드에 고객사·검토용 문구 미노출')
     ok('href="../"' in bh and 'Portal HOME' in bh, 'BRIEFING: 🏠 Portal HOME(../) 링크')
     ok(all(('href="./%s/"' % _s) in bh for _s in ('iwap-zerocost', 'iwap-manual', 'e-engine-manual', 'scrubber-chemical', 'loto', 'risk-2027', 'scrubber-demo')),
        'BRIEFING 목록: 브리핑 6종(Zero-Cost 홍보 8장·IWAP 6장·E-ENGINE 7장·스크러버·LOTO·위험성평가 2027) + 3D 시연')
