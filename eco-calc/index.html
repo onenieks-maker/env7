@@ -489,6 +489,46 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
   .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
 }
 </style>
+  <style id="ecFix20270101">
+/* [2027-01-01 P2-3] 모바일(390px) 카테고리 탭 글자 겹침 해결 — 44px 고정폭으로 찌그러지지 않고 내용폭을 유지한 채 가로 스크롤 */
+@media (max-width: 768px), (pointer: coarse) {
+  button.tab[class] {
+    min-width: max-content !important;
+    width: auto !important;
+    flex: 0 0 auto;
+    padding-left: 12px;
+    padding-right: 12px;
+    white-space: nowrap;
+  }
+  main .overflow-x-auto { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+}
+/* [2027-01-01 P2-4] 좌하단 고정 툴바(#ecTools)가 목록·결과 마지막 항목을 덮지 않도록 하단 여유 확보 */
+:root { --ec-tools-clear: 64px; }
+body { padding-bottom: calc(var(--ec-tools-clear) + 16px + env(safe-area-inset-bottom)) !important; }
+#root { padding-bottom: calc(var(--ec-tools-clear) + env(safe-area-inset-bottom)) !important; }
+@media (max-width: 640px) {
+  :root { --ec-tools-clear: 108px; }
+  body { padding-bottom: calc(var(--ec-tools-clear) + 10px + env(safe-area-inset-bottom)) !important; }
+  #root { padding-bottom: calc(var(--ec-tools-clear) + env(safe-area-inset-bottom)) !important; }
+}
+/* PC: 왼쪽 계산기 목록 스크롤 영역이 고정 툴바 위에서 끝나도록 높이 제한 + 내부 하단 여백 */
+@media (min-width: 1024px) {
+  aside div.max-h-\[calc\(100vh-210px\)\] {
+    max-height: calc(100vh - 400px) !important;
+    padding-bottom: 56px;
+  }
+  body:has(section article) aside div.max-h-\[calc\(100vh-210px\)\] {
+    max-height: calc(100vh - 250px) !important;
+  }
+}
+@media (max-width: 1023px) {
+  aside div.max-h-\[calc\(100vh-210px\)\] {
+    max-height: calc(100vh - 420px) !important;
+    min-height: 240px;
+    padding-bottom: 56px;
+  }
+}
+</style>
 </head>
   <body>
     <div id="root"></div>
