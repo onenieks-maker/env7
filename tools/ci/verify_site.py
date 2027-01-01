@@ -297,7 +297,7 @@ def main():
        '포털: 입장 사운드 — 아이언맨 슈트 부팅/비행(미세 클릭 10ms + 3박자 추진 펄스 bandpass 650→1400→2600Hz + 저역 험 70→140Hz 스웰·0.48s 소멸), 멜로디 벨 제거(Web Audio API · 외부 파일 0 · 볼륨 0.30 · env:gate-chime)')
     for label in ('JUGU', 'BRIEFING'):
         ok(('>%s<' % label) in portal, '포털: 폴더 탭 %s' % label)
-    ok('HMI 4영역' in portal and 'Command Center' in portal, '포털: BRIEFING 카드 — IWAP 5장·E-ENGINE 7장 사용설명서 한 줄 설명')
+    ok('HMI 5대 요소' in portal and '설비 모델 뷰 8종' in portal and 'Command Center' in portal, '포털: BRIEFING 카드 — IWAP 6장·E-ENGINE 7장 사용설명서 한 줄 설명')
     ok('id="tab-jugu"' in portal and 'id="panel-jugu"' in portal and 'id="tab-briefing"' in portal and 'id="panel-briefing"' in portal, '포털: JUGU·BRIEFING 링크(업무 전용 2칸)')
     ok(all(x not in portal for x in ('JG:BEAT', 'JG STUDIO', 'jg-beat', 'heroes/', 'pokemon', 'three-kingdoms', 'jihu-quest', 'hyper-dodge', 'TRAVEL-LOG', 'T-Log', 'panel-game')),
        '포털: 개인·게임·음악·여행 카드 제거(업무 전용)')
@@ -349,7 +349,7 @@ def main():
         ok('object-fit:fill' in _h and '1920×1330' in _h, 'BRIEFING %s: 슬라이드 원본 비율 유지' % _nm)
 
     # BRIEFING — 사용설명서 2종 (IWAP 5장 · E-ENGINE 7장, 2026-12-31 수비올 공식 양식 · 16:9)
-    for _slug, _pptx, _n, _app in (('iwap-manual', 'IWAP_사용설명서_5장.pptx', 5, 'iwap'),
+    for _slug, _pptx, _n, _app in (('iwap-manual', 'IWAP_사용설명서_6장_20270101.pptx', 6, 'iwap'),
                                    ('e-engine-manual', 'E-ENGINE_사용설명서_7장.pptx', 7, 'e-engine')):
         _mh = H('briefing/%s/index.html' % _slug); _pp = os.path.join(ROOT, 'briefing', _slug, _pptx)
         ok(len(re.findall(r'class="slide[ \\"]', _mh)) == _n and ('id="counter">01 / %02d<' % _n) in _mh,
@@ -362,31 +362,34 @@ def main():
         ok('1280px' in _mh and '720px' in _mh and '2000×1125' in _mh, 'BRIEFING 매뉴얼: %s 16:9 캔버스(1280×720 · 원본 2000×1125)' % _slug)
         ok(('href="../../%s/"' % _app) in _mh and 'briefing-editor.js' in _mh, 'BRIEFING 매뉴얼: %s 앱 열기 링크·공용 편집기 연결' % _slug)
     ok(all(('id="%s"' % _cid) in portal for _cid in ('link-iwap-manual', 'link-ee-manual')),
-       '포털: BRIEFING 사용설명서 카드 2종(IWAP 5장·E-ENGINE 7장)')
+       '포털: BRIEFING 사용설명서 카드 2종(IWAP 6장·E-ENGINE 7장)')
 
-    # BRIEFING — Zero-Cost IWAP 홍보 7장 (2026-12-31 · 딥 포레스트 & 틸 오리지널 피치덱 · 16:9)
-    _zc = H('briefing/iwap-zerocost-7p/index.html')
-    _zpp = os.path.join(ROOT, 'briefing', 'iwap-zerocost-7p', 'ZeroCost_IWAP_홍보_7장_20261231.pptx')
-    ok(len(re.findall(r'class="slide[ \\"]', _zc)) == 7 and 'id="counter">01 / 07<' in _zc and 'id="zmNo">1 / 7</b>' in _zc,
-       'BRIEFING 홍보 7장: 슬라이드 7장 · 카운터 01/07')
-    ok(('./ZeroCost_IWAP_홍보_7장_20261231.pptx') in _zc and os.path.exists(_zpp) and _slides_in_pptx(_zpp) == 7,
-       'BRIEFING 홍보 7장: PPTX 링크·존재·슬라이드 7장')
-    ok(all(os.path.exists(os.path.join(ROOT, 'briefing', 'iwap-zerocost-7p', 'assets', 'slide-%d.webp' % _i)) for _i in range(1, 8))
-       and not os.path.exists(os.path.join(ROOT, 'briefing', 'iwap-zerocost-7p', 'assets', 'slide-8.webp')),
-       'BRIEFING 홍보 7장: 슬라이드 webp 7장(구버전 잔존 없음)')
+    # BRIEFING — Zero-Cost IWAP 홍보 8장 (2027-01-01 최신 · 딥 포레스트 & 틸 오리지널 피치덱 · 16:9)
+    _zc = H('briefing/iwap-zerocost/index.html')
+    _zpp = os.path.join(ROOT, 'briefing', 'iwap-zerocost', 'ZeroCost_IWAP_홍보_8장_20270101.pptx')
+    ok(len(re.findall(r'class="slide[ \\"]', _zc)) == 8 and 'id="counter">01 / 08<' in _zc and 'id="zmNo">1 / 8</b>' in _zc,
+       'BRIEFING 홍보 8장: 슬라이드 8장 · 카운터 01/08')
+    ok(('./ZeroCost_IWAP_홍보_8장_20270101.pptx') in _zc and os.path.exists(_zpp) and _slides_in_pptx(_zpp) == 8,
+       'BRIEFING 홍보 8장: PPTX 링크·존재·슬라이드 8장')
+    ok(all(os.path.exists(os.path.join(ROOT, 'briefing', 'iwap-zerocost', 'assets', 'slide-%d.webp' % _i)) for _i in range(1, 9))
+       and not os.path.exists(os.path.join(ROOT, 'briefing', 'iwap-zerocost', 'assets', 'slide-9.webp')),
+       'BRIEFING 홍보 8장: 슬라이드 webp 8장(구버전 잔존 없음)')
+    ok(not os.path.exists(os.path.join(ROOT, 'briefing', 'iwap-zerocost-7p')),
+       'BRIEFING 홍보: 구 폴더(iwap-zerocost-7p · 7장 20261231) 삭제 확인')
     ok('1280px' in _zc and '720px' in _zc and '2000×1125' in _zc,
-       'BRIEFING 홍보 7장: 16:9 캔버스(1280×720 · 원본 2000×1125)')
+       'BRIEFING 홍보 8장: 16:9 캔버스(1280×720 · 원본 2000×1125)')
     ok('href="../../iwap/"' in _zc and 'briefing-editor.js' in _zc,
-       'BRIEFING 홍보 7장: IWAP 시연 링크·공용 편집기 연결')
+       'BRIEFING 홍보 8장: IWAP 시연 링크·공용 편집기 연결')
     ok(all(t in _zc for t in ('Zero-Cost IWAP', 'Advisory Only', '13+1', 'EWMA', 'Isolation Forest',
                               'MEASURED', 'SNAPSHOT', 'SCHEMATIC', 'AI ESTIMATE',
-                              'onenieks-maker.github.io/env/iwap/')),
-       'BRIEFING 홍보 7장: 핵심 사실 표기(Zero-Cost · Advisory Only · 13+1 · EWMA · Isolation Forest · 신뢰 배지 4종 · 시연 링크)')
-    ok(all(t not in _zc for t in ('ADMIN', '수비올', 'SUVIOL', '0001', '12qw')),
-       'BRIEFING 홍보 7장: 민감 표기(ADMIN·회사명·비밀번호) 미노출')
-    ok('id="link-iwap-zerocost"' in portal and 'href="./briefing/iwap-zerocost-7p/"' in portal
-       and '6 DECKS' in portal and '01 — 06' in portal,
-       '포털: BRIEFING 6 DECKS · Zero-Cost IWAP 홍보 7장 카드 추가')
+                              'onenieks-maker.github.io/env/iwap/', 'LG 검토용 HMI', '설비 모델 뷰 8종',
+                              'envRealityKit', 'PMREM', 'iwap_collector_url_v1', 'BL-1601A', '4색 배색')),
+       'BRIEFING 홍보 8장: 핵심 사실 표기(Zero-Cost · Advisory Only · 13+1 · EWMA · Isolation Forest · 신뢰 배지 4종 · LG 검토용 HMI 5대 요소 · 설비 모델 뷰 8종 · 4색 배색 · 시연 링크)')
+    ok(all(t not in _zc for t in ('ADMIN', '수비올', 'SUVIOL', '0001', '12qw', '실제 현장 아님')),
+       'BRIEFING 홍보 8장: 민감 표기(ADMIN·회사명·비밀번호) · 부정 문구 미노출')
+    ok('id="link-iwap-zerocost"' in portal and 'href="./briefing/iwap-zerocost/"' in portal
+       and '6 DECKS' in portal and '01 — 06' in portal and 'Zero-Cost IWAP 홍보 8장' in portal and 'IWAP 사용설명서 6장' in portal,
+       '포털: BRIEFING 6 DECKS · Zero-Cost IWAP 홍보 8장 · IWAP 사용설명서 6장 카드 최신화')
     ok(all(_x not in portal for _x in ('link-irp-manual', 'link-briefing', 'link-e-engine-7p', 'briefing/irp-manual', 'briefing/e-engine-7p'))
        and not os.path.exists(os.path.join(ROOT, 'briefing/irp-manual')) and not os.path.exists(os.path.join(ROOT, 'briefing/e-engine-7p'))
        and not os.path.exists(os.path.join(ROOT, 'briefing/IWAP_ZeroCost_10장_프레젠테이션.pptx'))
@@ -395,16 +398,16 @@ def main():
        'BRIEFING 정리: 구 3장 매뉴얼(IRP)·IWAP 10장 덱·E-ENGINE 7장 덱·카드 완전 삭제(공용 편집기 자산은 보존)')
     bh = H('briefing/index.html')
     ok('href="../"' in bh and 'Portal HOME' in bh, 'BRIEFING: 🏠 Portal HOME(../) 링크')
-    ok(all(('href="./%s/"' % _s) in bh for _s in ('iwap-zerocost-7p', 'iwap-manual', 'e-engine-manual', 'scrubber-chemical', 'loto', 'risk-2027', 'scrubber-demo')),
-       'BRIEFING 목록: 브리핑 6종(Zero-Cost 홍보 7장·IWAP 5장·E-ENGINE 7장·스크러버·LOTO·위험성평가 2027) + 3D 시연')
+    ok(all(('href="./%s/"' % _s) in bh for _s in ('iwap-zerocost', 'iwap-manual', 'e-engine-manual', 'scrubber-chemical', 'loto', 'risk-2027', 'scrubber-demo')),
+       'BRIEFING 목록: 브리핑 6종(Zero-Cost 홍보 8장·IWAP 6장·E-ENGINE 7장·스크러버·LOTO·위험성평가 2027) + 3D 시연')
     ok('IWAP_ZeroCost' not in bh and '10장 공식' not in bh and 'irp-manual' not in bh and 'e-engine-7p' not in bh,
        'BRIEFING 목록: 삭제된 덱(IWAP 10장·IRP 수동·E-ENGINE 7장) 없음')
     ok('src="http' not in bh and 'https://cdn' not in bh and 'href="http' not in bh, 'BRIEFING 목록: 외부 CDN·외부 리소스 없음')
     ok(all(('href="../../irp/"' in H(p) and 'IRP 위험성평가' in H(p)) for p in ('briefing/loto/index.html', 'briefing/risk-2027/index.html')),
        'BRIEFING LOTO·RISK: IRP 위험성평가(../../irp/) 링크')
-    ok(all(x in portal for x in ('href="./briefing/iwap-zerocost-7p/"', 'href="./briefing/iwap-manual/"', 'href="./briefing/e-engine-manual/"', 'href="./briefing/scrubber-chemical/"', 'href="./briefing/loto/"', 'href="./briefing/risk-2027/"'))
+    ok(all(x in portal for x in ('href="./briefing/iwap-zerocost/"', 'href="./briefing/iwap-manual/"', 'href="./briefing/e-engine-manual/"', 'href="./briefing/scrubber-chemical/"', 'href="./briefing/loto/"', 'href="./briefing/risk-2027/"'))
        and 'href="./briefing/"' not in portal,
-       '포털: BRIEFING 카드 6종 링크(Zero-Cost 홍보 7장·IWAP 5장·E-ENGINE 7장·스크러버·LOTO·위험성평가 2027)')
+       '포털: BRIEFING 카드 6종 링크(Zero-Cost 홍보 8장·IWAP 6장·E-ENGINE 7장·스크러버·LOTO·위험성평가 2027)')
     ok(os.path.exists(os.path.join(ROOT, 'briefing/assets/briefing-editor.js')) and os.path.exists(os.path.join(ROOT, 'briefing/assets/vendor/jszip.min.js')),
        'BRIEFING 공용 편집기 자산 보존(briefing-editor.js · vendor/jszip.min.js)')
 
@@ -433,7 +436,7 @@ def main():
                                   '이 기기에 저장됨 (전체 동기화는 포털 로그인 필요)', '＋ 텍스트', '＋ 덮어쓰기', '수정본 PPTX',
                                   '9906000', '6858000', 'bge-btn-edit', 'bge-btn-save', 'bge-btn-pptx', 'admin@suviol.local', 'dp2@suviol.local')),
        'BRIEFING 편집기: 편집(텍스트/덮어쓰기 박스)·저장(env_app_state app=briefing · localStorage 폴백 · ADMIN/DP2)·수정본 PPTX(A4 가로 27.5×19.05cm)')
-    for _ep, _es in (('briefing/iwap-zerocost-7p/index.html', '../assets/briefing-editor.js'),
+    for _ep, _es in (('briefing/iwap-zerocost/index.html', '../assets/briefing-editor.js'),
                      ('briefing/iwap-manual/index.html', '../assets/briefing-editor.js'),
                      ('briefing/e-engine-manual/index.html', '../assets/briefing-editor.js'),
                      ('briefing/loto/index.html', '../assets/briefing-editor.js'),
