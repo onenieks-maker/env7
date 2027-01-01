@@ -184,6 +184,7 @@ html.se-locked #app { visibility: hidden; }
           <img src="./assets/visuals/ops-banner.webp" alt="AI 개념 일러스트 — 통합 관제실 모니터 월" decoding="async">
           <video class="esup-ops-vid" id="esupOpsVid" autoplay muted loop playsinline preload="metadata" poster="./assets/visuals/ops-banner.webp" data-src="assets/visuals/ops-banner-loop.mp4" aria-hidden="true" tabindex="-1"></video>
           <button type="button" class="esup-ops-toggle" id="esupOpsToggle" data-testid="esup-ops-toggle" aria-label="배너 모션 일시정지" aria-pressed="false" title="배너 모션 일시정지">⏸</button>
+          <button type="button" class="esup-ops-intro" id="esupIntroBtn" data-testid="esup-intro-btn" title="E-SUPERVISION 시네마틱 오프닝 (7.5초 · 소리)" aria-label="E-SUPERVISION 시네마틱 오프닝 재생">▶ 오프닝</button>
           <figcaption><span class="esup-ai-tag">AI 개념 일러스트</span> SUVIOL E-SUPERVISION — 전국 통합 관제 · 3D Digital Twin · Integrated Control</figcaption>
         </figure>
 
@@ -325,6 +326,27 @@ html.se-locked #app { visibility: hidden; }
   </div>
 </div>
 
+<!-- [2027-01-01] SUVIOL E-SUPERVISION 시네마틱 오프닝 모달 — 7.5초 · 2.39:1 레터박스 → 배너 16:9 안착 · AAC 스테레오 · 기본 볼륨 35% -->
+<div class="esup-cine-wrap" id="esupCineWrap" data-testid="esup-cine-wrap" hidden>
+  <div class="esup-cine-back" data-esup-cine="close" aria-hidden="true"></div>
+  <div class="esup-cine-box" role="dialog" aria-modal="true" aria-label="E-SUPERVISION 시네마틱 오프닝" tabindex="-1" id="esupCineBox" data-testid="esup-cine-box">
+    <video class="esup-cine-vid" id="esupCineVid" data-testid="esup-cine-vid" playsinline preload="metadata" poster="./assets/visuals/ops-banner.webp" data-src="assets/visuals/ops-cinematic-intro.mp4" aria-label="E-SUPERVISION 시네마틱 오프닝 영상"></video>
+    <div class="esup-cine-top">
+      <div class="esup-cine-brand"><i></i>E-SUPERVISION<span>SUVIOL E-ENGINE › 전국 통합 관제</span></div>
+      <div class="esup-cine-ctl">
+        <button type="button" class="esup-cine-btn" id="esupCineMute" data-esup-cine="mute" data-testid="esup-cine-mute" aria-pressed="false" title="소리 끄기" aria-label="소리 끄기">🔊</button>
+        <label class="esup-cine-vol" title="오프닝 음량"><input type="range" id="esupCineVol" data-esup-cine="vol" data-testid="esup-cine-vol" min="0" max="100" step="1" value="35" aria-label="오프닝 음량"></label>
+        <span class="esup-cine-volv" id="esupCineVolV">35%</span>
+        <button type="button" class="esup-cine-btn esup-cine-close" id="esupCineClose" data-esup-cine="close" data-testid="esup-cine-close" title="닫기 (Esc)" aria-label="오프닝 닫기">닫기 ✕</button>
+      </div>
+    </div>
+    <button type="button" class="esup-cine-playbig" id="esupCinePlayBig" data-esup-cine="playbig" data-testid="esup-cine-playbig">▶ 재생</button>
+    <div class="esup-cine-msg" id="esupCineMsg"></div>
+    <label class="esup-cine-opt" title="다음부터 이 시네마틱 오프닝을 자동으로 열지 않습니다"><input type="checkbox" id="esupCineSkipChk" data-esup-cine="skipnext" data-testid="esup-cine-skipnext"> 다음부터 오프닝 생략</label>
+    <div class="esup-cine-prog" aria-hidden="true"><i id="esupCineProg"></i></div>
+  </div>
+</div>
+
 <script src="./js/util.js"></script>
 <script src="./js/data.js"></script>
 <script src="./js/dp2.js"></script>
@@ -342,6 +364,7 @@ html.se-locked #app { visibility: hidden; }
 <script src="./js/report.js"></script>
 <script src="./js/app.js"></script>
 <script src="./js/banner-loop.js"></script>
+<script src="./js/cinematic-intro.js"></script>
 <script>
 (function () {
   'use strict';
