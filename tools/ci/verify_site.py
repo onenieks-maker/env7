@@ -372,6 +372,18 @@ def main():
        '포털·BRIEFING 목록: IWAP 6장 카드 = 수비올 공식 양식 표기')
     ok(all(('id="%s"' % _cid) in portal for _cid in ('link-iwap-manual', 'link-ee-manual')),
        '포털: BRIEFING 사용설명서 카드 2종(IWAP 6장·E-ENGINE 7장)')
+    ok(all(t not in _mi for t in ('LG', 'LG전자', '엘지', '검토용')),
+       'BRIEFING 매뉴얼: iwap-manual 고객사·검토용 문구(LG·LG전자·엘지·검토용) 미노출(뷰어·alt)')
+    def _pptx_text(path):
+        try:
+            with zipfile.ZipFile(path) as z:
+                return ''.join(z.read(n).decode('utf-8', 'ignore') for n in z.namelist()
+                               if re.match(r'ppt/(slides|notesSlides)/.*\.xml$', n))
+        except Exception:
+            return ''
+    _mtxt = _pptx_text(_newp) + _pptx_text(_oldp)
+    ok(_mtxt and all(t not in _mtxt for t in ('LG', 'LG전자', '엘지', '검토용')) and '엔터프라이즈 HMI 5대 요소' in _mtxt,
+       'BRIEFING 매뉴얼: iwap-manual PPTX 슬라이드 텍스트에 고객사·검토용 문구 미노출(엔터프라이즈 HMI 5대 요소)')
 
     # BRIEFING — Zero-Cost IWAP 홍보 8장 (2027-01-01 최신 · 딥 포레스트 & 틸 오리지널 피치덱 · 16:9)
     _zc = H('briefing/iwap-zerocost/index.html')
