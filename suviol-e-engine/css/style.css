@@ -1038,11 +1038,18 @@ body {
 .esup-ai-tag{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:99px;border:1px solid rgba(53,217,255,.42);background:rgba(53,217,255,.12);color:#9fe8f3;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
 .esup-ops-banner{position:relative;margin:0 0 13px;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#07131f;min-width:0}
 .esup-ops-banner img{display:block;width:100%;height:clamp(96px,11vw,146px);object-fit:cover;object-position:50% 52%;opacity:.92}
-.esup-ops-banner figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:24px 13px 9px;background:linear-gradient(180deg,transparent,rgba(4,12,22,.94));font-size:12px;font-weight:800;color:#eaf6ff}
+/* [2027-01-01] ops-banner-loop.mp4 — 5초 무음 모션 루프(Ken Burns + 틸 스캔) · 오류/reduced-motion 시 정적 webp 폴백 */
+.esup-ops-banner .esup-ops-vid{position:absolute;left:0;top:0;width:100%;height:clamp(96px,11vw,146px);object-fit:cover;object-position:50% 52%;opacity:0;transition:opacity .55s ease;pointer-events:none;background:#07131f;z-index:1}
+.esup-ops-banner.is-playing .esup-ops-vid{opacity:.94}
+.esup-ops-banner .esup-ops-toggle{display:none;position:absolute;right:8px;top:8px;z-index:3;width:26px;height:26px;min-height:0!important;padding:0;border-radius:8px;border:1px solid rgba(53,217,255,.42);background:rgba(4,12,22,.74);color:#bfeef8;font-size:11px;line-height:1;align-items:center;justify-content:center;cursor:pointer}
+.esup-ops-banner.has-vid .esup-ops-toggle{display:inline-flex}
+.esup-ops-banner .esup-ops-toggle:hover{border-color:#35d9ff;color:#fff}
+.esup-ops-banner .esup-ops-toggle:focus-visible{outline:2px solid #35d9ff;outline-offset:2px}
+.esup-ops-banner figcaption{z-index:2}
 .esup-ops-banner figcaption em{font-style:normal;font-weight:600;font-size:11px;color:#9fc4e2}
 .mk-visual{position:relative;margin:2px 0 12px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#07131f;min-width:0}
 .mk-visual img{display:block;width:100%;height:clamp(96px,11vw,150px);object-fit:cover;object-position:50% 50%;opacity:.94}
 .mk-visual figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:24px 12px 8px;background:linear-gradient(180deg,transparent,rgba(4,12,22,.94));font-size:11.5px;font-weight:800;color:#eaf6ff}
 .mk-visual figcaption em{font-style:normal;font-weight:600;font-size:10.5px;color:#9fc4e2}
-@media (max-width:640px){ .esup-ops-banner img,.mk-visual img{height:92px} }
+@media (max-width:640px){ .esup-ops-banner img,.esup-ops-banner .esup-ops-vid,.mk-visual img{height:92px} }
 @media print{ .esup-ops-banner,.mk-visual{display:none!important} }
