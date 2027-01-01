@@ -12,8 +12,18 @@
     index: 'suviol_e.uploadIndex.v1',
     rules: 'suviol_e.mappingRules.v1',
     dsPrefix: 'suviol_e.ds.',
-    sessionKey: 'suviol_e.geminiKey.session'
+    sessionKey: 'suviol_e.geminiKey.session',
+    localKey: 'suviol_e.geminiKey.local'
   };
+  /* Gemini 키 저장 — 기본은 이 화면 세션(sessionStorage). "이 기기에 저장"을 켜면 이 브라우저 localStorage에 보관(재접속에도 유지). */
+  function geminiLocalRead() { try { return global.localStorage.getItem(KEYS.localKey) || ''; } catch (err) { return ''; } }
+  function geminiLocalWrite(v) {
+    try {
+      if (v) global.localStorage.setItem(KEYS.localKey, String(v));
+      else global.localStorage.removeItem(KEYS.localKey);
+      return true;
+    } catch (err) { return false; }
+  }
   var e = SE.esc;
   var f = SE.fmt, fi = SE.fmtInt;
 
@@ -51,7 +61,7 @@
     currentUploadId: null, previewOpen: {},
     analysis: null, comparison: [], status: null, facilityState: null, dataset: null,
     aiRule: null, aiGemini: null, aiStatus: { type: '', text: '' },
-    geminiBusy: false, geminiKeySession: '',
+    geminiBusy: false, geminiKeySession: '', geminiKeyStored: false,
     report: null, analyticsTab: 'monthly', module: 'dashboard',
     facility: null, facProfile: '', initError: null, facSel: ''
   };
@@ -1842,6 +1852,7 @@
         '<div class="rp-ai-body ai-gemini" data-testid="ai-gemini-result">' + SE.AI.renderGeminiText(S.aiGemini.text) + '</div></div>';
     }
     var keySaved = !!S.geminiKeySession;
+    var keyStored = !!S.geminiKeyStored;
     var masked = keySaved ? ('••••••••' + S.geminiKeySession.slice(-4)) : '';
     var gmSel = SE.AI.GEMINI_MODELS.some(function (m) { return m.id === S.settings.geminiModel; }) ? S.settings.geminiModel : SE.AI.GEMINI_MODELS[0].id;
     body.innerHTML =
@@ -1861,11 +1872,12 @@
         }).join('') + '</select>' +
         '<label class="field-lbl" for="geminiKey">Gemini API 키</label>' +
         '<input type="password" id="geminiKey" class="text-input" placeholder="AIza..." autocomplete="off" spellcheck="false" data-testid="gemini-key" value="' + e(keySaved ? S.geminiKeySession : '') + '">' +
-        '<div class="key-state" id="keyState">' + (keySaved ? '세션에 키 보관 중 (' + e(masked) + ') · 저장소에 기록되지 않음' : '키는 이 화면 세션(sessionStorage)에만 보관되며 파일·localStorage에 저장되지 않습니다.') + '</div>' +
+        '<div class="key-state" id="keyState">' + (keySaved ? (keyStored ? ('이 기기에 저장됨 (localStorage · ' + e(masked) + ') — 다음 접속에도 유지') : ('세션에 키 보관 중 (' + e(masked) + ') · 저장소에 기록되지 않음')) : '키는 이 화면 세션(sessionStorage)에만 보관됩니다. "이 기기에 저장"을 켜면 이 브라우저(localStorage)에 보관되어 다음 접속에도 유지됩니다.') + '</div>' +
+        '<label class="key-persist" for="geminiPersist" title="켜면 이 브라우저의 localStorage에 키를 보관해 다시 열어도 유지합니다. 공용 PC에서는 끄세요."><input type="checkbox" id="geminiPersist" data-testid="gemini-persist"' + (keyStored ? ' checked' : '') + '> 이 기기에 저장 (다음 접속에도 유지)</label>' +
         '<label class="field-lbl" for="geminiExtra">추가 요청 (선택)</label>' +
         '<textarea id="geminiExtra" class="text-input" rows="2" placeholder="예: 약품비 절감 방안을 더 구체적으로"></textarea>' +
         '<button type="button" class="btn btn-red" data-ai-act="gemini" data-testid="ai-gemini-run"' + (S.geminiBusy ? ' disabled' : '') + '>' + (S.geminiBusy ? 'Gemini 분석 중…' : 'Gemini 심층 분석 실행') + '</button>' +
-        '<button type="button" class="btn btn-sm btn-ghost" data-ai-act="clear-key" data-testid="ai-clear-key">세션 키 삭제</button>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-ai-act="clear-key" data-testid="ai-clear-key">저장된 키 삭제</button>' +
         aiStatusHtml() +
         '<p class="privacy-note">⚠ 실제 키를 사용하기 전에 회사 보안 정책을 확인하세요. Pickle 앱 내부처럼 네트워크가 차단된 환경에서는 연결 실패 안내가 표시되며, 규칙·통계 분석 결과가 그대로 유지됩니다.</p>' +
       '</div></div>';
@@ -1877,7 +1889,8 @@
     var key = keyEl ? keyEl.value.trim() : '';
     if (!key) { S.aiStatus = { type: 'err', text: 'Gemini API 키를 입력해 주세요.' }; renderAI(); return; }
     S.geminiKeySession = key;
-    SE.session.set(KEYS.sessionKey, key);
+    if (S.geminiKeyStored) { geminiLocalWrite(key); SE.session.remove(KEYS.sessionKey); }
+    else SE.session.set(KEYS.sessionKey, key);
     var extraEl = document.getElementById('geminiExtra');
     var extra = extraEl ? extraEl.value : '';
     S.geminiBusy = true;
@@ -2016,7 +2029,7 @@
   function openResetModal() {
     showModal({
       title: '저장 데이터 초기화',
-      body: '업로드한 데이터·매핑 규칙·프로젝트 설정·세션 키를 모두 삭제하고 초기 상태로 되돌립니다.<br>이 작업은 되돌릴 수 없습니다.',
+      body: '업로드한 데이터·매핑 규칙·프로젝트 설정·저장된 Gemini 키(세션·이 기기 저장)를 모두 삭제하고 초기 상태로 되돌립니다.<br>이 작업은 되돌릴 수 없습니다.',
       buttons: [
         { label: '취소', cls: 'btn-ghost' },
         { label: '모두 초기화', cls: 'btn-red', testid: 'modal-confirm-reset', onClick: function () {
@@ -2029,6 +2042,7 @@
               if (k2 && k2.indexOf(KEYS.dsPrefix) === 0) { global.localStorage.removeItem(k2); i--; }
             }
             SE.session.remove(KEYS.sessionKey);
+            geminiLocalWrite('');
             toast('초기화했습니다. 화면을 새로고침합니다.', 'ok');
             setTimeout(function () { try { global.location.reload(); } catch (err) {} }, 500);
           } catch (err) { toast('초기화 중 오류: ' + err.message, 'err'); }
@@ -2332,23 +2346,39 @@
       } else if (act === 'gemini') {
         runGemini();
       } else if (act === 'clear-key') {
-        S.geminiKeySession = ''; SE.session.remove(KEYS.sessionKey);
-        var keyEl = document.getElementById('geminiKey'); if (keyEl) keyEl.value = '';
-        var ks = document.getElementById('keyState'); if (ks) ks.textContent = '세션 키를 삭제했습니다.';
-        toast('세션에 보관된 Gemini 키를 삭제했습니다.', 'ok');
+        S.geminiKeySession = ''; S.geminiKeyStored = false;
+        SE.session.remove(KEYS.sessionKey); geminiLocalWrite('');
+        renderAI();
+        toast('저장된 Gemini 키를 삭제했습니다.', 'ok');
       }
     });
     aiBody.addEventListener('input', function (ev) {
       if (ev.target.id === 'geminiKey') {
         var v = ev.target.value.trim();
         S.geminiKeySession = v;
-        if (v) SE.session.set(KEYS.sessionKey, v); else SE.session.remove(KEYS.sessionKey);
+        if (S.geminiKeyStored) { geminiLocalWrite(v); SE.session.remove(KEYS.sessionKey); }
+        else if (v) SE.session.set(KEYS.sessionKey, v); else SE.session.remove(KEYS.sessionKey);
         var ks = document.getElementById('keyState');
-        if (ks) ks.textContent = v ? ('세션에 키 보관 중 (끝 4자리 ••••' + v.slice(-4) + ') · 저장소에 기록되지 않음') : '키는 이 화면 세션(sessionStorage)에만 보관되며 파일·localStorage에 저장되지 않습니다.';
+        if (ks) ks.textContent = v ? ((S.geminiKeyStored ? ('이 기기에 저장됨 (localStorage · 끝 4자리 ••••' + v.slice(-4) + ') — 다음 접속에도 유지') : ('세션에 키 보관 중 (끝 4자리 ••••' + v.slice(-4) + ') · 저장소에 기록되지 않음'))) : (S.geminiKeyStored ? '이 기기에 저장할 키를 입력하세요.' : '키는 이 화면 세션(sessionStorage)에만 보관됩니다. "이 기기에 저장"을 켜면 이 브라우저(localStorage)에 보관됩니다.');
       }
     });
     aiBody.addEventListener('change', function (ev) {
       if (ev.target.id === 'geminiModel') { S.settings.geminiModel = ev.target.value; saveSettings(); }
+      else if (ev.target.id === 'geminiPersist') {
+        var on = !!ev.target.checked;
+        var keyEl = document.getElementById('geminiKey');
+        var v2 = ((keyEl ? keyEl.value : '') || S.geminiKeySession || '').trim();
+        S.geminiKeyStored = on;
+        if (on) {
+          if (v2 && !geminiLocalWrite(v2)) { S.geminiKeyStored = false; toast('브라우저 저장(localStorage)에 실패했습니다.', 'err'); }
+          SE.session.remove(KEYS.sessionKey);
+        } else {
+          geminiLocalWrite('');
+          if (v2) SE.session.set(KEYS.sessionKey, v2);
+        }
+        renderAI();
+        toast(S.geminiKeyStored ? '이 기기에 Gemini 키를 저장했습니다 (localStorage · 다음 접속에도 유지).' : '이 기기 저장을 해제했습니다 — 이번 세션에만 보관합니다.', 'ok');
+      }
     });
     // 보고서 영역
     var reportBody = document.getElementById('reportBody');
@@ -2393,7 +2423,9 @@
       loadSettings();
       loadRules();
       loadIndex();
-      S.geminiKeySession = SE.session.get(KEYS.sessionKey, '') || '';
+      var storedKey = geminiLocalRead();
+      S.geminiKeyStored = !!storedKey;
+      S.geminiKeySession = SE.session.get(KEYS.sessionKey, '') || storedKey || '';
       await loadUploads();
       applyLogoSlots();
       bindStaticEvents();
