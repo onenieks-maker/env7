@@ -348,8 +348,8 @@ def main():
         ok('1152px' in _h and '798px' in _h and '27.5cm 19.05cm' in _h, 'BRIEFING %s: A4 가로(1152×798) 캔버스·인쇄 @page' % _nm)
         ok('object-fit:fill' in _h and '1920×1330' in _h, 'BRIEFING %s: 슬라이드 원본 비율 유지' % _nm)
 
-    # BRIEFING — 사용설명서 2종 (IWAP 5장 · E-ENGINE 7장, 2026-12-31 수비올 공식 양식 · 16:9)
-    for _slug, _pptx, _n, _app in (('iwap-manual', 'IWAP_사용설명서_6장_20270101.pptx', 6, 'iwap'),
+    # BRIEFING — 사용설명서 2종 (IWAP 6장 수비올 공식 양식 · E-ENGINE 7장, 2027-01-01 · 16:9)
+    for _slug, _pptx, _n, _app in (('iwap-manual', 'IWAP_사용설명서_6장_수비올양식_20270101.pptx', 6, 'iwap'),
                                    ('e-engine-manual', 'E-ENGINE_사용설명서_7장.pptx', 7, 'e-engine')):
         _mh = H('briefing/%s/index.html' % _slug); _pp = os.path.join(ROOT, 'briefing', _slug, _pptx)
         ok(len(re.findall(r'class="slide[ \\"]', _mh)) == _n and ('id="counter">01 / %02d<' % _n) in _mh,
@@ -361,6 +361,15 @@ def main():
            'BRIEFING 매뉴얼: %s 슬라이드 webp %d장(구버전 잔존 없음)' % (_slug, _n))
         ok('1280px' in _mh and '720px' in _mh and '2000×1125' in _mh, 'BRIEFING 매뉴얼: %s 16:9 캔버스(1280×720 · 원본 2000×1125)' % _slug)
         ok(('href="../../%s/"' % _app) in _mh and 'briefing-editor.js' in _mh, 'BRIEFING 매뉴얼: %s 앱 열기 링크·공용 편집기 연결' % _slug)
+    _mi = H('briefing/iwap-manual/index.html')
+    ok('#0B1D3A' in _mi and '수비올 공식 양식' in _mi and '#071412' not in _mi,
+       'BRIEFING 매뉴얼: iwap-manual 수비올 공식 양식 네이비 테마(#0B1D3A · 딥 포레스트 #071412 제거 · 수비올 공식 양식 표기)')
+    _oldp = os.path.join(ROOT, 'briefing', 'iwap-manual', 'IWAP_사용설명서_6장_20270101.pptx')
+    _newp = os.path.join(ROOT, 'briefing', 'iwap-manual', 'IWAP_사용설명서_6장_수비올양식_20270101.pptx')
+    ok(os.path.exists(_oldp) and os.path.exists(_newp) and os.path.getsize(_oldp) == os.path.getsize(_newp) and _slides_in_pptx(_oldp) == 6,
+       'BRIEFING 매뉴얼: iwap-manual 구 파일명(20270101) 호환 사본 = 수비올양식본(동일 크기 · 6장)')
+    ok('수비올 공식 양식' in portal and '수비올 공식 양식' in H('briefing/index.html'),
+       '포털·BRIEFING 목록: IWAP 6장 카드 = 수비올 공식 양식 표기')
     ok(all(('id="%s"' % _cid) in portal for _cid in ('link-iwap-manual', 'link-ee-manual')),
        '포털: BRIEFING 사용설명서 카드 2종(IWAP 6장·E-ENGINE 7장)')
 

@@ -4,20 +4,21 @@
 <script src="../../assets/env-auth-guard.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#071412">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M11 6h10M12.5 6v5.4L7.4 22a3.6 3.6 0 0 0 3.3 5h10.6a3.6 3.6 0 0 0 3.3-5l-5.1-10.6V6' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>IWAP 사용설명서 — 6장 매뉴얼 (표지·한눈에 보기 | 관제 화면·HMI 5대 요소 | 3D 트윈·모델 뷰·인트로 | 데이터 신뢰성·4색·AI 13+1 | 수집기·내보내기·5분 점검 | 체크리스트·Q&A)</title>
+<meta name="theme-color" content="#0B1D3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1D3A'/%3E%3Cpath d='M11 6h10M12.5 6v5.4L7.4 22a3.6 3.6 0 0 0 3.3 5h10.6a3.6 3.6 0 0 0 3.3-5l-5.1-10.6V6' fill='none' stroke='%237DD3FC' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>IWAP 사용설명서 — 6장 매뉴얼 · 수비올 공식 양식 (표지·한눈에 보기 | 관제 화면·HMI 5대 요소 | 3D 트윈·모델 뷰·인트로 | 데이터 신뢰성·4색·AI 13+1 | 수집기·내보내기·5분 점검 | 체크리스트·Q&A)</title>
 <style>
 /* ══════════════════════════════════════════════════════════════
-   IWAP 사용설명서 6장 — 딥 포레스트 & 틸 16:9 매뉴얼 (BRIEFING · 16:9 2000×1125 · 2027-01-01 최신)
+   IWAP 사용설명서 6장 — 수비올(SUVIOL) 공식 PPT 양식 매뉴얼 (BRIEFING · 16:9 2000×1125 · 2027-01-01 최신)
+   · SUVIOL 네이비 표지/헤더/푸터 + 화이트·블루 본문 (수비올 PPT 양식 27.5×19.05cm)
    · 1280×720 논리 캔버스(16:9)를 화면에 맞게 transform:scale
    · 키보드 ←/→ · 버튼 · 모바일 스와이프 · 클릭 확대(100% 원본)
-   · 앱 열기(../../iwap/) · ⬇ PPTX 다운로드(IWAP_사용설명서_6장_20270101.pptx)
+   · 앱 열기(../../iwap/) · ⬇ PPTX 다운로드(IWAP_사용설명서_6장_수비올양식_20270101.pptx)
    ══════════════════════════════════════════════════════════════ */
 :root{
-  --bg:#071412; --card:#0d211e; --card2:#102824; --line:#163530; --line2:#22554b;
-  --text:#f8fafc; --muted:#90a5a1; --dim:#5e7671;
-  --emer:#34d399; --cyan:#2dd4bf; --violet:#a78bfa; --amber:#f59e0b; --red:#f87171; --blue:#34d399;
+  --bg:#0B1D3A; --card:#122A55; --card2:#173363; --line:#24407A; --line2:#2E4E90;
+  --text:#F2F6FF; --muted:#A9B8D8; --dim:#7F91B6;
+  --emer:#7DD3FC; --cyan:#22D3EE; --violet:#A78BFA; --amber:#FBBF24; --red:#F87171; --blue:#7DD3FC;
   --topH:52px; --botH:56px;
 }
 *{box-sizing:border-box;}
@@ -30,9 +31,9 @@ img{display:block;}
 
 /* ── 상단 바 ─────────────────────────────────────────── */
 #topbar{position:fixed;left:0;right:0;top:0;height:var(--topH);z-index:40;display:flex;align-items:center;gap:8px;padding:0 14px;
-  background:rgba(5,15,13,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);}
+  background:rgba(8,17,40,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);}
 #topbar .brand{display:flex;align-items:center;gap:9px;margin-left:4px;margin-right:4px;min-width:0;}
-#topbar .mark{width:30px;height:30px;border-radius:9px;background:var(--emer);color:#061022;font-weight:900;font-size:11px;
+#topbar .mark{width:30px;height:30px;border-radius:9px;background:var(--emer);color:#0B1D3A;font-weight:900;font-size:11px;
   display:grid;place-items:center;flex:none;}
 #topbar .ttl{font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #topbar .ttl small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:1px;}
@@ -42,46 +43,46 @@ img{display:block;}
   transition:background .15s,border-color .15s,transform .08s;flex:none;}
 .tbtn:hover{background:var(--card2);border-color:#3c5a92;}
 .tbtn:active{transform:scale(.97);}
-.tbtn.em{border-color:#1e6b57;color:var(--emer);} .tbtn.em:hover{background:#0f2b2a;}
-.tbtn.cy{border-color:#1b5a73;color:var(--cyan);} .tbtn.cy:hover{background:#0c2533;}
+.tbtn.em{border-color:#2E5AA8;color:var(--emer);} .tbtn.em:hover{background:#122B57;}
+.tbtn.cy{border-color:#1E4B82;color:var(--cyan);} .tbtn.cy:hover{background:#10264E;}
 .tbtn.am{border-color:#6b531b;color:var(--amber);} .tbtn.am:hover{background:#2a2312;}
 .tbtn.home{background:transparent;}
 .tbtn kbd{font-family:inherit;font-size:9px;font-weight:700;color:var(--dim);border:1px solid var(--line);border-radius:4px;
-  padding:0 4px;line-height:14px;background:#0c1730;}
+  padding:0 4px;line-height:14px;background:#0B1D3A;}
 .lbl-xs{display:none;}
 #progress{position:fixed;left:0;top:var(--topH);height:2px;background:linear-gradient(90deg,var(--emer),var(--cyan));z-index:41;
   width:14.3%;transition:width .25s ease;}
 
 /* ── 무대 (16:9) ─────────────────────────────────────── */
 #viewport{position:fixed;left:0;right:0;top:var(--topH);bottom:var(--botH);overflow:hidden;
-  background:radial-gradient(1200px 600px at 50% -10%,#0c2620 0%,#050f0d 70%);}
+  background:radial-gradient(1200px 600px at 50% -10%,#122552 0%,#050f0d 70%);}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
   transform:translate(-50%,-50%) scale(1);border-radius:10px;overflow:hidden;
-  box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(52,211,153,.22);}
+  box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(125,211,252,.22);}
 .slide{position:absolute;inset:0;width:1280px;height:720px;display:none;overflow:hidden;cursor:zoom-in;
-  background:#071412;color:var(--text);}
+  background:#0B1D3A;color:var(--text);}
 .slide.active{display:block;animation:slideIn .22s ease both;}
 @keyframes slideIn{from{opacity:.35;transform:translateX(10px);}to{opacity:1;transform:none;}}
 .slide img{width:1280px;height:720px;object-fit:cover;user-select:none;-webkit-user-drag:none;}
 
 /* ── 하단 바 ─────────────────────────────────────────── */
 #bottombar{position:fixed;left:0;right:0;bottom:0;height:var(--botH);z-index:40;display:flex;align-items:center;gap:10px;padding:0 14px;
-  background:rgba(5,15,13,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px);}
+  background:rgba(8,17,40,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px);}
 #bottombar .nav{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--line);
   background:var(--card);color:var(--text);font-size:12px;font-weight:800;cursor:pointer;}
 #bottombar .nav:hover{background:var(--card2);}
 #dots{display:flex;gap:6px;align-items:center;margin:0 6px;}
 #dots button{width:22px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--dim);
   font-size:9.5px;font-weight:800;cursor:pointer;padding:0;}
-#dots button.on{background:var(--emer);border-color:var(--emer);color:#052e22;}
+#dots button.on{background:var(--emer);border-color:var(--emer);color:#0B1D3A;}
 #counter{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;}
 #hint{flex:1;text-align:right;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #hint b{color:var(--muted);}
 
 /* ── 확대 보기 (클릭 확대 · 100% 원본) ──────────────── */
-#zoom{position:fixed;inset:0;z-index:70;background:rgba(3,10,8,.97);display:none;flex-direction:column;}
+#zoom{position:fixed;inset:0;z-index:70;background:rgba(4,9,22,.97);display:none;flex-direction:column;}
 #zoom.open{display:flex;}
-#zoom .zm-bar{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:rgba(5,15,13,.96);}
+#zoom .zm-bar{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:rgba(8,17,40,.96);}
 #zoom .zm-ttl{min-width:0;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #zoom .zm-ttl b{color:var(--emer);margin-right:7px;}
 #zoom .zm-ttl small{color:var(--muted);font-weight:700;margin-left:7px;}
@@ -89,7 +90,7 @@ img{display:block;}
 .zm-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line);
   background:var(--card);color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none;}
 .zm-btn:hover{background:var(--card2);}
-.zm-btn.em{border-color:#1e6b57;color:var(--emer);}
+.zm-btn.em{border-color:#2E5AA8;color:var(--emer);}
 .zm-btn.x{width:32px;padding:0;justify-content:center;}
 #zoom .zm-body{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-in;}
 #zoom.actual .zm-body{display:block;overflow:auto;padding:16px;cursor:zoom-out;-webkit-overflow-scrolling:touch;}
@@ -100,9 +101,9 @@ img{display:block;}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 /* ── 도움말 ─────────────────────────────────────────── */
-#help{position:fixed;inset:0;z-index:80;background:rgba(3,10,8,.84);display:none;place-items:center;padding:20px;}
+#help{position:fixed;inset:0;z-index:80;background:rgba(4,9,22,.84);display:none;place-items:center;padding:20px;}
 #help.open{display:grid;}
-#help .box{width:520px;max-width:100%;background:#0c1f1b;border:1px solid var(--line);border-radius:18px;padding:22px 24px;}
+#help .box{width:520px;max-width:100%;background:#0F2248;border:1px solid var(--line);border-radius:18px;padding:22px 24px;}
 #help h3{margin:0 0 10px;font-size:16px;}
 #help table{width:100%;border-collapse:collapse;font-size:12px;}
 #help td{padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted);}
@@ -129,7 +130,7 @@ img{display:block;}
 }
 @media (max-width: 520px){ #dots{display:none;} #counter{margin-left:auto;} }
 #rotateHint{display:none;position:fixed;left:50%;bottom:calc(var(--botH) + 10px);transform:translateX(-50%);z-index:35;font-size:10.5px;
-  font-weight:700;color:var(--muted);background:rgba(13,33,30,.92);border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+  font-weight:700;color:var(--muted);background:rgba(12,28,64,.94);border:1px solid var(--line);border-radius:999px;padding:5px 12px;
   white-space:nowrap;pointer-events:none;}
 @media (max-width: 900px) and (orientation: portrait){ #rotateHint{display:block;} }
 
@@ -182,7 +183,7 @@ img{display:block;}
   <div class="sp"></div>
   <a class="tbtn opt" id="btnBriefing" href="../" title="BRIEFING — 브리핑 덱(../)으로 돌아가기">← <span class="lbl">BRIEFING</span></a>
   <a class="tbtn em" id="btn3d" href="../../iwap/" target="_blank" rel="noopener" title="IWAP 열기 — 새 탭으로 열기 (../../iwap/)">💧 <span class="lbl">IWAP 열기</span><span class="lbl-xs">IWAP</span></a>
-  <a class="tbtn cy" id="btnPptx" href="./IWAP_사용설명서_6장_20270101.pptx" download title="6장 사용설명서 PPTX 다운로드 — IWAP_사용설명서_6장_20270101.pptx">⬇ <span class="lbl">PPTX 다운로드</span><span class="lbl-xs">PPTX</span></a>
+  <a class="tbtn cy" id="btnPptx" href="./IWAP_사용설명서_6장_수비올양식_20270101.pptx" download title="6장 사용설명서 PPTX 다운로드 — IWAP_사용설명서_6장_수비올양식_20270101.pptx (수비올 공식 양식)">⬇ <span class="lbl">PPTX 다운로드</span><span class="lbl-xs">PPTX</span></a>
   <button class="tbtn opt" id="btnZoom" type="button" title="현재 슬라이드 확대 보기 (Z)">🔍 <span class="lbl">확대</span></button>
   <button class="tbtn" id="btnFs" type="button" title="전체화면 (F)">⛶ <span class="lbl">전체화면</span> <kbd>F</kbd></button>
   <button class="tbtn" id="btnHelp" type="button" title="키보드 도움말">?</button>
@@ -193,27 +194,27 @@ img{display:block;}
 <div id="stage">
 
   <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="표지 & 한눈에 보기 — IWAP 사용설명서 — 클릭하면 확대">
-    <img src="./assets/slide-1.webp" alt="1장 표지 & 한눈에 보기 — IWAP 사용설명서(폐수처리 AI 통합 관제 · 16:9 HMI 실무 가이드, 6장 구성). 딥 포레스트 & 틸 16:9 HMI 실제 화면(2027-01-01 최신), 무설비 도입·PC·모바일·오프라인, Advisory Only, 접속 주소(env 시연용 무비번 / env7 ADMIN 로그인), 6장 목차." draggable="false">
+    <img src="./assets/slide-1.webp" alt="1장 표지 & 한눈에 보기 — IWAP 사용설명서(수비올 공식 양식 · 폐수처리 AI 통합 관제 · 16:9 HMI 실무 가이드, 6장 구성). SUVIOL 네이비 표지·로고, 실제 IWAP 16:9 HMI 화면(2027-01-01 최신), 무설비 도입·읽기 전용, PC·모바일·오프라인, 설비 모델 뷰 8종·AI 13+1, Advisory Only, 접속 주소(env 시연용 무비번 / env7 ADMIN 로그인), 6장 목차." draggable="false">
   </section>
 
   <section class="slide" data-no="2" tabindex="0" role="button" aria-label="통합 관제 화면 구성 — HMI 5대 요소 & 데이터 구분 — 클릭하면 확대">
-    <img src="./assets/slide-2.webp" alt="2장 통합 관제 화면 구성 & 데이터 구분 — LG 검토용 HMI 5대 요소(3D 꺾인 리더 라인 콜아웃 10개 · 미니 P&ID 19노드 + SITE PHOTO 2장 · 핵심 설비 타일 8개/37대 개별 분리 · AI HEALTH 실산출 반원 게이지 · EVENT LOG 3줄 + 리포트 내보내기), A안 기본·B안 시연 모드, 데이터 신뢰 배지 MEASURED 실측 · SNAPSHOT 업로드 스냅샷 · SCHEMATIC 3D 도식 · AI ESTIMATE AI 추정 — 가짜 LIVE 없음." draggable="false">
+    <img src="./assets/slide-2.webp" alt="2장 (수비올 공식 양식) 통합 관제 화면 구성 & 데이터 구분 — LG 검토용 HMI 5대 요소(3D 꺾인 리더 라인 콜아웃 10개 · 미니 P&ID 19노드 + SITE PHOTO 2장 · 핵심 설비 타일 8개/37대 개별 분리 · AI HEALTH 실산출 반원 게이지 · EVENT LOG 3줄 + 리포트 내보내기), A안 기본·B안 시연 모드, 데이터 신뢰 배지 MEASURED 실측 · SNAPSHOT 업로드 스냅샷 · SCHEMATIC 3D 도식 · AI ESTIMATE AI 추정 — 가짜 LIVE 없음." draggable="false">
   </section>
 
   <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3D 디지털 트윈 · 설비 모델 뷰 8종 · 브랜드 인트로 — 클릭하면 확대">
-    <img src="./assets/slide-3.webp" alt="3장 3D 디지털 트윈 · 설비 모델 뷰 8종 · 브랜드 인트로 — High 품질 전용 envRealityKit(PBR 재질·접지 AO·PMREM 환경 반사·수면 잔물결, Low 품질 예산 보존), 4개 시점 OV/PR/EQ/SN · 3D→2D Process Overview 1클릭 · 설비 클릭→인스펙터 · EWMA ! 마커. 설비 모델 뷰 8종(펌프·블로워·교반기·감속기·약품탱크·탈수기·커플링·수중 교반기). 폐수처리시설 현황 진입 시 전체화면 6.5초 브랜드 인트로 자동 재생 · MUTE · 음량 35% · INTRO 생략 설정." draggable="false">
+    <img src="./assets/slide-3.webp" alt="3장 (수비올 공식 양식) 3D 디지털 트윈 · 설비 모델 뷰 8종 · 브랜드 인트로 — High 품질 전용 envRealityKit(PBR 재질·접지 AO·PMREM 환경 반사·수면 잔물결, Low 품질 예산 보존), 4개 시점 OV/PR/EQ/SN · 3D→2D Process Overview 1클릭 · 설비 클릭→인스펙터 · EWMA ! 마커. 설비 모델 뷰 8종(펌프·블로워·교반기·감속기·약품탱크·탈수기·커플링·수중 교반기). 폐수처리시설 현황 진입 시 전체화면 6.5초 브랜드 인트로 자동 재생 · MUTE · 음량 35% · INTRO 생략 설정." draggable="false">
   </section>
 
   <section class="slide" data-no="4" tabindex="0" role="button" aria-label="현장 데이터 신뢰성 · 4색 배색 & AI 이상예지 13+1 — 클릭하면 확대">
-    <img src="./assets/slide-4.webp" alt="4장 현장 데이터 신뢰성 · 4색 배색 & AI 이상예지 13+1 — LIVE 실측 연동일 때만 적색 정상 가동·회색 정상 정지·노란색 고정 고장 FAULT·노란색 깜빡임 그 밖의 이상. 회전기계 37대 중 전류(A) 실태그 0건, 블로워 BL-1601A/B 2대만 5종 실태그 확인. 3단계 엔진(1~11 규칙 → 12+ EWMA α 0.3 → 24+ Isolation Forest), 13+1 시나리오 14종. 약품 20% 이하 경고 유지 · 방류수 전량 재이용수 4종(COD·TOC·SS·F) · 4역할 공통 관제 기준." draggable="false">
+    <img src="./assets/slide-4.webp" alt="4장 (수비올 공식 양식) 현장 데이터 신뢰성 · 4색 배색 & AI 이상예지 13+1 — LIVE 실측 연동일 때만 적색 정상 가동·회색 정상 정지·노란색 고정 고장 FAULT·노란색 깜빡임 그 밖의 이상. 회전기계 37대 중 전류(A) 실태그 0건, 블로워 BL-1601A/B 2대만 5종 실태그 확인. 3단계 엔진(1~11 규칙 → 12+ EWMA α 0.3 → 24+ Isolation Forest), 13+1 시나리오 14종. 약품 20% 이하 경고 유지 · 방류수 전량 재이용수 4종(COD·TOC·SS·F) · 4역할 공통 관제 기준." draggable="false">
   </section>
 
   <section class="slide" data-no="5" tabindex="0" role="button" aria-label="수집기 설정 · 내보내기 5종 · 출근 후 5분 점검 — 클릭하면 확대">
-    <img src="./assets/slide-5.webp" alt="5장 수집기 설정 · 내보내기 5종 · 출근 후 5분 점검 — 수집기 URL 설정화(localStorage iwap_collector_url_v1 · 기본 미설정 OFFLINE · http/https 검증 · 연결 확인/초기화 · 60초 폴링 · 읽기 전용). 내보내기 5종(XLSX·CSV·JSON 백업·복원·설비이력 CSV·리포트 내보내기). 4역할 공통 관제 기준(근무자·감시자·감독자·평가자), 출근 후 5분 점검 루틴 5단계, 보고서 탭 운영보고서·A4 인쇄·공개 리포트 HTML·엑셀." draggable="false">
+    <img src="./assets/slide-5.webp" alt="5장 (수비올 공식 양식) 수집기 설정 · 내보내기 5종 · 출근 후 5분 점검 — 수집기 URL 설정화(localStorage iwap_collector_url_v1 · 기본 미설정 OFFLINE · http/https 검증 · 연결 확인/초기화 · 60초 폴링 · 읽기 전용). 내보내기 5종(XLSX·CSV·JSON 백업·복원·설비이력 CSV·리포트 내보내기). 4역할 공통 관제 기준(근무자·감시자·감독자·평가자), 출근 후 5분 점검 루틴 5단계, 보고서 탭 운영보고서·A4 인쇄·공개 리포트 HTML·엑셀." draggable="false">
   </section>
 
   <section class="slide" data-no="6" tabindex="0" role="button" aria-label="현장 적용 체크리스트 & 자주 묻는 질문 — 클릭하면 확대">
-    <img src="./assets/slide-6.webp" alt="6장 현장 적용 체크리스트 & 자주 묻는 질문 — 2027-01-04(월) CimonD 현장 확인 → 1주일 평일 낮(07:50~14:15) 실데이터 파일럿 체크리스트, 가동 패턴(감속기 상시·유입펌프 2~3일 간헐·블로워 연동·수위 75→35%), 저장 범위(env 시연용·env7 전체본 — localStorage·IndexedDB·JSON 백업), Q&A 5건, Advisory Only." draggable="false">
+    <img src="./assets/slide-6.webp" alt="6장 (수비올 공식 양식) 현장 적용 체크리스트 & 자주 묻는 질문 — 2027-01-04(월) CimonD 현장 확인 → 1주일 평일 낮(07:50~14:15) 실데이터 파일럿 체크리스트, 가동 패턴(감속기 상시·유입펌프 2~3일 간헐·블로워 연동·수위 75→35%), 저장 범위(env 시연용·env7 전체본 — localStorage·IndexedDB·JSON 백업), Q&A 5건, Advisory Only." draggable="false">
   </section>
 
 </div>
@@ -223,7 +224,7 @@ img{display:block;}
   <button class="nav" id="btnPrev" type="button">◀ 이전</button>
   <div id="dots"></div>
   <span id="counter">01 / 06</span>
-  <span class="ver-badge" id="env-deck-ver" title="BRIEFING MANUAL 6P" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(52,211,153,.35);border-radius:99px;color:#34d399;margin:0 4px">6P</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
+  <span class="ver-badge" id="env-deck-ver" title="BRIEFING MANUAL 6P" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(125,211,252,.35);border-radius:99px;color:#7DD3FC;margin:0 4px">6P</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
   <button class="nav" id="btnNext" type="button">다음 ▶</button>
 </footer>
 
