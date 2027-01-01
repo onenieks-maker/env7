@@ -225,7 +225,8 @@
     var rows = D.loto.rows.map(function (r) {
       return [ String(r.no), '<b>' + e(r.part) + '</b>', e(r.loc), '<td class="num">' + r.qty + '</td>' ];
     });
-    return mini('LOTO 함 합계', c['합계'], '개소', 'is-good', '현장 확정 ' + m.asof + ' · 가스 ' + c['가스'] + ' · 폐수 ' + c['폐수'] + ' · 대기 ' + c['대기'] + ' · UT ' + c['UT']) +
+    var viz = '<figure class="mk-visual" data-testid="magok-loto-visual"><img src="./assets/visuals/loto.webp" alt="AI 개념 일러스트 — LOTO 잠금·표지 장치" decoding="async"><figcaption><span class="esup-ai-tag">AI 개념 일러스트</span> LOTO (Lockout-Tagout) — 에너지 차단·잠금·표지 개념도</figcaption></figure>';
+    return viz + mini('LOTO 함 합계', c['합계'], '개소', 'is-good', '현장 확정 ' + m.asof + ' · 가스 ' + c['가스'] + ' · 폐수 ' + c['폐수'] + ' · 대기 ' + c['대기'] + ' · UT ' + c['UT']) +
       mini('가스', c['가스'], '개소', '', 'SLC_FAB_4F · SLC_FAB_3F · SLC_가스실_3F · SLC_B2F') +
       mini('폐수', c['폐수'], '개소', '', '폐수처리시설 內') +
       mini('대기', c['대기'], '개소', '', '대기방지시설 MCC Panel') +
@@ -241,7 +242,8 @@
     var e37 = q.equip37.map(function (x) { return [ '<b>' + e(x.tag) + '</b>', e(x.name), e(x.cat), e(x.process), e(x.loc), e(x.spec) ]; });
     var gapRows = q.gap8.map(function (t) { return [ '<b>' + e(t) + '</b>', '점검공백 (12개월 이상 점검 이력 없음)' ]; });
     var staleRows = q.stale.map(function (t) { return [ '<b>' + e(t.tag) + '</b>', '<td class="num">' + t.months + '개월</td>' ]; });
-    return mini('기본 설비', q.base, '대', '', 'IWAP 폐수처리장 기본 목록') +
+    var viz = '<figure class="mk-visual" data-testid="magok-equip-visual"><img src="./assets/visuals/inspection.webp" alt="AI 개념 일러스트 — 설비 안전점검" decoding="async"><figcaption><span class="esup-ai-tag">AI 개념 일러스트</span> 설비·점검 — 회전설비 안전점검·이력 관리 개념도</figcaption></figure>';
+    return viz + mini('기본 설비', q.base, '대', '', 'IWAP 폐수처리장 기본 목록') +
       mini('확장 설비', q.ext, '대', '', '계측기 21 · 자동밸브 21 · 기타 11 · 탱크·여과 10 · 밸브·센서 6 · 판넬·온도 5') +
       mini('설비이력', q.records, '건', '', '점검 ' + q.inspect + ' · 교체 ' + q.replace + ' · 고장 ' + q.fault) +
       mini('점검공백 8대', q.gap8.length, '대', q.gap8.length ? 'is-caution' : '', '12개월↑ 미점검 ' + q.stale.length + '대') +
