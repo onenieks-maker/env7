@@ -272,15 +272,15 @@ def main():
        and 'id="gate-auth"' not in portal and 'function openAuth' not in portal,
        '포털: 대문 카드 안 아이디·비밀번호·SIGN IN 버튼 일체형 로그인 폼(type=submit · Enter 제출 지원 · 계정명 힌트 미노출 · 별도 비밀번호 오버레이 없음)')
     ok('persistSession: true' in portal and "storageKey: 'suviol.env.auth.v1'" in portal
-       and 'DP2_ALLOWED_HREFS' in portal and "DP2_ALLOWED_HREFS = ['./iwap/', './irp/', './e-engine/']" in portal
+       and 'DP2_ALLOWED_HREFS' in portal and "DP2_ALLOWED_HREFS = ['./iwap/', './irp/', './irp-mobile/', './e-engine/']" in portal
        and 'Array.prototype.forEach.call(items' in portal and 'li.parentNode.removeChild(li)' in portal
        and "event === 'SIGNED_OUT'" in portal,
-       '포털: Supabase 세션 유지(persistSession · getSession 복구 · onAuthStateChange) + DP2는 IWAP·IRP·E-ENGINE 3개 카드만 남기고 나머지 DOM 제거')
+       '포털: Supabase 세션 유지(persistSession · getSession 복구 · onAuthStateChange) + DP2는 IWAP·IRP(모바일 포함)·E-ENGINE 카드만 남기고 나머지 DOM 제거')
     ok("sw.querySelectorAll('.suite a.suviol[href]')" in portal and "suiteMeta.textContent = 'ENTERPRISE MODULES · 01'" in portal,
        '포털: DP2 로그인 시 SUVIOL SUITE는 E-ENGINE 카드 1개만 유지(E-SUPERVISION·AI RULES 제거)')
     _guard = open(os.path.join(ROOT, 'assets/env-auth-guard.js'), encoding='utf-8', errors='replace').read()
-    ok("DP2_ALLOWED = { iwap: 1, irp: 1, 'e-engine': 1 }" in _guard,
-       '인증 가드: DP2 허용 경로 iwap·irp·e-engine 3개(GitHub Pages 직접 접근 시에도 E-ENGINE 허용)')
+    ok("DP2_ALLOWED = { iwap: 1, irp: 1, 'irp-mobile': 1, 'e-engine': 1 }" in _guard,
+       '인증 가드: DP2 허용 경로 iwap·irp·irp-mobile·e-engine(GitHub Pages 직접 접근 시에도 E-ENGINE·IRP 모바일 허용)')
     ok("path !== '/env7' && path.indexOf('/env7/') !== 0" in _guard
        and "window.location.replace('/env7/')" in _guard,
        '인증 가드: env7 경로(/env7/…)에서만 동작 · 미인증 시 /env7/ 대문으로 리다이렉트(fail-closed)')
@@ -319,8 +319,28 @@ def main():
        'IWAP: 빨간 IES HUD에 큰글씨 1·2·3 카드 · 2D 도해 · 조치 크게 보기 버튼')
     ok(all(('  ' + _k + ': { k: [') in _iwap for _k in ('chem', 'overflow', 'pipe', 'power', 'flow', 'chemuse', 'pump', 'influent_shock', 'neutralization_lag', 'blower_perf')),
        'IWAP: 비상 시나리오 10종 모두 핵심 조치 1·2·3 + 도해 데이터 보유')
-    jugu_hrefs = re.findall(r'<a class="card" href="([^"]+)"', portal)
-    ok(jugu_hrefs == ['./iwap/', './irp/', './eco-calc/', './eis/'], '포털: JUGU 실무 4종 링크만(IWAP·IRP·ECO-CALC·EIS) %s' % jugu_hrefs)
+    jugu_hrefs = re.findall(r'<a class="(?:card|irp-half[^"]*)" href="([^"]+)"', portal)
+    ok(jugu_hrefs == ['./iwap/', './irp/', './irp-mobile/', './eco-calc/', './eis/'], '포털: JUGU 실무 4종 링크(IWAP·IRP[PC+모바일]·ECO-CALC·EIS) %s' % jugu_hrefs)
+    # IRP 카드 2분할(PC 브라우저 / 모바일 현장판) — 2027-01-02
+    ok(portal.count('class="card irp-split"') == 1
+       and portal.count('href="./irp-mobile/"') == 1
+       and 'data-testid="irp-pc-browser"' in portal and 'data-testid="irp-mobile-field"' in portal
+       and '2,663 Risk DB' in portal and 'AI Remapping' in portal
+       and '.irp-split .irp-halves { display: grid; grid-template-columns: 1fr 1fr;' in portal,
+       '포털: IRP 카드 좌/우 2분할(PC 브라우저=./irp/ · 모바일 현장판=./irp-mobile/) · 기존 배지 유지')
+    _mob = H('irp-mobile/index.html')
+    ok(os.path.isfile(os.path.join(ROOT, 'irp-mobile/manifest.json')) and os.path.isfile(os.path.join(ROOT, 'irp-mobile/icon.svg')),
+       'IRP 모바일: PWA 파일(manifest.json · icon.svg) 존재')
+    ok('../assets/env-auth-guard.js' in _mob and "IRP_MOBILE_VARIANT='live'" in _mob,
+       'IRP 모바일: env7 실무 기본판(인증 가드 연결 · variant=live)')
+    ok(all(('data-nav="%s"' % k) in _mob for k in ('home', 'report', 'loto', 'ar'))
+       and "irp_mobile_v1" in _mob,
+       'IRP 모바일: 하단 4버튼(홈·신고·LOTO·AR) · localStorage irp_mobile_v1')
+    ok('IRP MOBILE' in _mob and 'INTELLIGENT RISK PLATFORM' in _mob and 'cine' in _mob,
+       'IRP 모바일: 열자마자 시네마틱 인트로(로고 · 레터박스)')
+    _man = json.load(open(os.path.join(ROOT, 'irp-mobile/manifest.json'), encoding='utf-8'))
+    ok(_man.get('display') == 'standalone' and _man.get('start_url') == './' and len(_man.get('icons') or []) >= 3,
+       'IRP 모바일: manifest(standalone · start_url=./ · 아이콘 3종)')
     ok('./itp/' not in portal and 'Intelligent TOC Predictor' not in portal, '포털: ITP 카드 제거 — IWAP으로 일원화')
     ok('방류수 TOC 예측' in portal.split('href="./iwap/"', 1)[1].split('</a>', 1)[0], '포털: IWAP 카드 설명에 방류수 TOC 예측 통합 표기')
     ok('suviol-e-engine/' in portal and 'suviol-ai-rules/' in portal, '포털: SUVIOL 카드 2개')
