@@ -589,8 +589,9 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
       <div class="canvas-box" id="view3dWrap">
         <canvas id="glCanvas" aria-label="스크러버 타워 3D 단면"></canvas>
         <canvas id="fbCanvas" hidden aria-label="스크러버 타워 2D 폴백"></canvas>
+        <canvas id="msCanvas" hidden aria-label="스크러버 타워 외관 3D · Meshy 실사 모델"></canvas>
         <div class="v-overlay tl"><span class="state-pill dirty" id="statePill">세정 전 · 오염</span></div>
-        <div class="v-overlay tr"><span class="b est" id="modeBadge">3D · Three.js</span></div>
+        <div class="v-overlay tr"><span class="b est" id="modeBadge">3D · Three.js</span><button type="button" id="btnMeshView" class="b" aria-pressed="false" title="Meshy 실사 GLB 외관 모델 보기 전환" style="margin-left:6px;pointer-events:auto;cursor:pointer;border:1px solid rgba(84,214,232,.5);background:rgba(8,26,40,.82);color:#bfeefe;font-weight:800">외관 3D</button></div>
         <div class="v-overlay bl">FRP 타워 단면 · PP 폴링 충진층 · 상부 스프레이 헤더 · 하부 순환수조</div>
         <div class="v-grade" data-testid="scrubber-3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L4</b> 절차 시각화 모델 · 치수 비표기</div>
       </div>
@@ -54142,10 +54143,86 @@ function initControls(){
   $('#stateBtns').addEventListener('click', function(e){
     var b = e.target.closest('button[data-view]'); if(b) setView(b.dataset.view);
   });
+  var mb = $('#btnMeshView');
+  if(mb) mb.addEventListener('click', function(){
+    if(Viewer.mode === 'meshy'){ setViewerMode(Viewer.three ? 'three' : (Viewer.fb ? '2d' : 'three')); return; }
+    mb.disabled = true; mb.textContent = '불러오는 중…';
+    meshLoad(function(ok){
+      mb.disabled = false;
+      if(!ok){ mb.textContent = '외관 3D 불가'; mb.disabled = true; return; }
+      try{ if(!Viewer.mesh) Viewer.mesh = buildMeshy(); setViewerMode('meshy'); }
+      catch(err){ mb.textContent = '외관 3D 불가'; mb.disabled = true; }
+    });
+  });
 }
 
 /* ================= 3D VIEW ================= */
-var Viewer = { mode:'none', three:null, fb:null };
+var Viewer = { mode:'none', three:null, fb:null, mesh:null };
+
+/* [2027-01-02] Meshy #6 스크러버 타워 외관 3D — 토글 시 로컬 번들 지연 로드(외부 CDN 0) */
+var _meshLoadP = null;
+function meshLoad(cb){
+  if(window.GLTFLoader && window.MESHY_GLB_B64 && window.MESHY_GLB_B64.scrubber){ cb(true); return; }
+  if(_meshLoadP){ _meshLoadP.push(cb); return; }
+  _meshLoadP = [cb];
+  var SRC = ['./gltfloader.bundle.js', './assets/meshy/meshy_scrubber.js'], i = 0;
+  (function next(){
+    if(i >= SRC.length){ var ok = !!(window.GLTFLoader && window.MESHY_GLB_B64 && window.MESHY_GLB_B64.scrubber); var ws = _meshLoadP; _meshLoadP = null; for(var k=0;k<ws.length;k++){ try{ ws[k](ok); }catch(e){} } return; }
+    var sc = document.createElement('script'); sc.src = SRC[i++]; sc.async = false; sc.onload = next; sc.onerror = next; document.head.appendChild(sc);
+  })();
+}
+function setViewerMode(m){
+  var gl = $('#glCanvas'), fb = $('#fbCanvas'), ms = $('#msCanvas');
+  if(m === 'meshy' && Viewer.mesh){ gl.style.display='none'; if(fb) fb.hidden = true; ms.hidden = false; Viewer.mode = 'meshy'; $('#modeBadge').textContent = '3D 외관 · Meshy'; }
+  else if(m === 'three' && Viewer.three){ gl.style.display='block'; if(fb) fb.hidden = true; ms.hidden = true; Viewer.mode = 'three'; $('#modeBadge').textContent = '3D · Three.js'; }
+  else if(Viewer.fb){ gl.style.display='none'; if(fb) fb.hidden = false; ms.hidden = true; Viewer.mode = '2d'; $('#modeBadge').textContent = '2D 폴백 · Canvas'; }
+  var b = $('#btnMeshView'); if(b){ b.setAttribute('aria-pressed', Viewer.mode === 'meshy' ? 'true' : 'false'); b.textContent = Viewer.mode === 'meshy' ? '단면 보기' : '외관 3D'; }
+  try{ if(Viewer.mesh) Viewer.mesh.resize(); if(Viewer.three && Viewer.mode === 'three') Viewer.three.resize(); }catch(e){}
+}
+function buildMeshy(){
+  var T = window.THREE;
+  var canvas = $('#msCanvas'), wrap = $('#view3dWrap');
+  var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if('outputColorSpace' in renderer) renderer.outputColorSpace = T.SRGBColorSpace;
+  var scene = new T.Scene(); scene.background = new T.Color(0x0a1624); scene.fog = new T.Fog(0x0a1624, 14, 28);
+  var camera = new T.PerspectiveCamera(36, 1, 0.1, 90);
+  var cam = { theta: 0.65, phi: 1.2, r: 9.0 };
+  scene.add(new T.HemisphereLight(0xdff3ff, 0x16232f, 1.15));
+  var d1 = new T.DirectionalLight(0xffffff, 2.4); d1.position.set(5, 8, 6); scene.add(d1);
+  var d2 = new T.DirectionalLight(0x8fc7ff, 0.9); d2.position.set(-6, 2, -4); scene.add(d2);
+  try {
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+    if(window.Mini3D && Mini3D.reality && Mini3D.reality.attach){
+      var rl = Mini3D.reality.attach(renderer, { scene: scene, palette: [0x18384f, 0x4b7ea0, 0x0a1624], exposure: 1.12 }); rl.setHigh(true);
+    }
+  } catch(e){}
+  var ground = new T.Mesh(new T.CircleGeometry(3.2, 64), new T.MeshStandardMaterial({ color: 0x0f2132, roughness: 0.95 }));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -2.365; scene.add(ground);
+  var gr = new T.Mesh(new T.RingGeometry(1.55, 1.62, 64), new T.MeshStandardMaterial({ color: 0x1c4560, roughness: 0.8 }));
+  gr.rotation.x = -Math.PI/2; gr.position.y = -2.36; scene.add(gr);
+  var b = window.MESHY_GLB_B64.scrubber;
+  var bin = atob(b), n = bin.length, u8 = new Uint8Array(n); for(var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+  new window.GLTFLoader().parse(u8.buffer, '', function(g){
+    var sg = null; g.scene.traverse(function(o){ if(o.isMesh && o.geometry && !sg) sg = o.geometry; }); if(!sg) return;
+    var geo = sg.clone(); geo.computeBoundingBox(); var bb = geo.boundingBox, sz = new T.Vector3(); bb.getSize(sz); var ctr = bb.getCenter(new T.Vector3()); geo.translate(-ctr.x, 0, -ctr.z);
+    var mat = new T.MeshStandardMaterial({ color: 0x9fb8e0, metalness: 0.55, roughness: 0.34, envMapIntensity: 1.2 });
+    var m = new T.Mesh(geo, mat); var kf = 5.2 / Math.max(sz.y, 1e-6); m.scale.setScalar(kf); m.position.y = -2.35 - bb.min.y * kf; scene.add(m);
+  }, function(){});
+  var drag = null;
+  canvas.addEventListener('pointerdown', function(e){ drag = { x: e.clientX, y: e.clientY, th: cam.theta, ph: cam.phi }; try{ canvas.setPointerCapture(e.pointerId); }catch(e1){} });
+  canvas.addEventListener('pointermove', function(e){ if(!drag) return; cam.theta = drag.th - (e.clientX - drag.x) * 0.008; cam.phi = Math.max(0.45, Math.min(1.5, drag.ph + (e.clientY - drag.y) * 0.006)); });
+  canvas.addEventListener('pointerup', function(){ drag = null; });
+  canvas.addEventListener('pointercancel', function(){ drag = null; });
+  function resize(){ var w = wrap.clientWidth || 600, h = wrap.clientHeight || 420; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  function frame(dt, t){
+    if(!drag) cam.theta += dt * 0.14;
+    camera.position.set(Math.sin(cam.phi) * Math.sin(cam.theta) * cam.r, Math.cos(cam.phi) * cam.r + 0.35, Math.sin(cam.phi) * Math.cos(cam.theta) * cam.r);
+    camera.lookAt(0, 0.2, 0); resize(); renderer.render(scene, camera);
+  }
+  resize();
+  return { frame: frame, resize: resize, renderer: renderer };
+}
 
 function setupViewer(){
   var force2d = /[?&]fallback=2d/.test(location.search);
@@ -54171,6 +54248,7 @@ function switchTo2D(msg){
   Viewer.mode = '2d';
   Viewer.three = null;
   $('#glCanvas').style.display = 'none';
+  var msc = $('#msCanvas'); if(msc) msc.hidden = true;
   var fb = $('#fbCanvas'); fb.hidden = false;
   if(!Viewer.fb) Viewer.fb = buildFallback();
   $('#modeBadge').textContent = msg || '2D 폴백 · Canvas';
@@ -54616,6 +54694,7 @@ function hPush(){
 }
 function setView(s){
   if(s!=='dirty' && s!=='cleaning' && s!=='clean') return;
+  if(Viewer.mode === 'meshy'){ try{ setViewerMode(Viewer.three ? 'three' : '2d'); }catch(eMV){} }
   V.state = s;
   if(s === 'cleaning'){ V.cleanT0 = performance.now(); V.p = 0; V.clean = 0; }
   updateViewUI();
@@ -54686,6 +54765,8 @@ function frame(ts){
   updateKpi();
   if(Viewer.mode === 'three' && Viewer.three){
     Viewer.three.frame(V.clean, V.state, dt, ts/1000);
+  } else if(Viewer.mode === 'meshy' && Viewer.mesh){
+    Viewer.mesh.frame(dt, ts/1000);
   } else if(Viewer.mode === '2d' && Viewer.fb){
     Viewer.fb.frame(V.clean, V.state, dt, ts/1000);
   }
@@ -54706,6 +54787,7 @@ function init(){
   window.addEventListener('resize', function(){
     if(Viewer.fb) Viewer.fb.resize();
     if(Viewer.three) Viewer.three.resize();
+    if(Viewer.mesh) Viewer.mesh.resize();
   });
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', function(){ lastTs = 0; });

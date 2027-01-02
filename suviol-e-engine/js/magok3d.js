@@ -542,6 +542,9 @@
       };
 
       var unitMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.58, metalness: 0.3 });
+      /* [2027-01-02] Meshy 실사 GLB — High 전용(저사양·모바일 low 에서는 기존 절차 모델 유지) */
+      var MS_GLB = (typeof global.MESHY_GLB_B64 !== 'undefined') ? global.MESHY_GLB_B64 : null;
+      function MS_OK(k) { return !low && !!global.GLTFLoader && !!(MS_GLB && MS_GLB[k]); }
       var unitMatLow = unitMat;
 
       /* ---------- 구역·설비 지오메트리 ---------- */
@@ -632,8 +635,10 @@
         B.box(3.4, 1.9, 3.4, cx, 0.28 + 0.95, cz, 0x1d3b6d);
         B.box(3.5, 0.12, 3.5, cx, 0.28 + 1.95, cz, 0x8ea9c4);
         B.box(2.0, 0.16, 0.08, cx, 0.28 + 1.5, cz + 1.74, 0x9fd0ff);
-        B.cyl(0.36, 0.36, 0.8, 12, cx - 0.8, 0.28 + 0.4, cz + 2.3, 0x6cabff);
-        B.cyl(0.36, 0.36, 0.8, 12, cx + 0.8, 0.28 + 0.4, cz + 2.3, 0x6cabff);
+        if (!MS_OK('pump')) {   /* [2027-01-02] High Meshy 모드: 방류펌프 2기 = #2 원심 펌프 실사 메시 */
+          B.cyl(0.36, 0.36, 0.8, 12, cx - 0.8, 0.28 + 0.4, cz + 2.3, 0x6cabff);
+          B.cyl(0.36, 0.36, 0.8, 12, cx + 0.8, 0.28 + 0.4, cz + 2.3, 0x6cabff);
+        }
       }
       function buildChemTank(t, i) {
         return function (B) {
@@ -690,19 +695,23 @@
       function buildScrub(B) {
         var x = 18.6, z = 7.2;
         B.box(3.6, 0.22, 3.6, x, 0.3, z, 0x16325a);
-        B.cyl(1.15, 1.15, 5.2, 22, x, 0.3 + 2.6, z, 0x9fb8e0);
-        B.cyl(1.3, 1.3, 0.1, 22, x, 0.3 + 1.6, z, 0x3d86f7);
-        B.cyl(1.3, 1.3, 0.1, 22, x, 0.3 + 2.8, z, 0x3d86f7);
-        B.cyl(1.3, 1.3, 0.1, 22, x, 0.3 + 4.0, z, 0x3d86f7);
-        B.cyl(0.28, 0.32, 1.4, 12, x, 0.3 + 5.2 + 0.6, z, 0x8ea7c9);
+        if (!MS_OK('scrubber')) {   /* [2027-01-02] High Meshy 모드: 타워 본체 = #6 스크러버 타워 실사 메시 */
+          B.cyl(1.15, 1.15, 5.2, 22, x, 0.3 + 2.6, z, 0x9fb8e0);
+          B.cyl(1.3, 1.3, 0.1, 22, x, 0.3 + 1.6, z, 0x3d86f7);
+          B.cyl(1.3, 1.3, 0.1, 22, x, 0.3 + 2.8, z, 0x3d86f7);
+          B.cyl(1.3, 1.3, 0.1, 22, x, 0.3 + 4.0, z, 0x3d86f7);
+          B.cyl(0.28, 0.32, 1.4, 12, x, 0.3 + 5.2 + 0.6, z, 0x8ea7c9);
+        }
         B.box(1.1, 1.0, 1.1, x - 1.8, 0.8, z + 0.6, 0x6cabff);
       }
       function buildAirPad(B) {
         B.box(14.0, 0.2, 5.2, 7.0, 0.1, -2.5, 0x11294c);
         B.box(14.4, 0.1, 0.28, 7.0, 0.22, -5.0, 0x3d86f7);
         /* MCC Panel (LOTO 함 1개소) */
-        B.box(1.0, 1.4, 0.55, 7.0, 0.9, -0.5, 0xffd23f);
-        B.box(0.8, 0.4, 0.06, 7.0, 1.15, -0.2, 0x0a1730);
+        if (!MS_OK('loto')) {   /* [2027-01-02] High Meshy 모드: MCC Panel LOTO 함 = #8 LOTO 캐비닛 실사 메시 */
+          B.box(1.0, 1.4, 0.55, 7.0, 0.9, -0.5, 0xffd23f);
+          B.box(0.8, 0.4, 0.06, 7.0, 1.15, -0.2, 0x0a1730);
+        }
       }
       function buildAirUnit(x) {
         return function (B) {
@@ -765,6 +774,70 @@
         unitMeshes.push(mesh);
         selectables.push(mesh);
       });
+
+      /* ---------- [2027-01-02] Meshy GLB 실사 모델 (High 전용) — #6 스크러버 · #2 펌프 2기 · #8 LOTO 캐비닛 3개소 ---------- */
+      (function () {
+        if (low || !global.GLTFLoader || !MS_GLB) return;
+        var cache = global.__ESUP_MESHY_CACHE = global.__ESUP_MESHY_CACHE || {};
+        var geoCache = {};
+        function prep(srcGeo) {
+          var g = srcGeo.clone(); g.computeBoundingBox();
+          var bb = g.boundingBox, sz = new THREE.Vector3(); bb.getSize(sz);
+          var pos = g.attributes.position, nor = g.attributes.normal, uv = new Float32Array(pos.count * 2), vv = new THREE.Vector3(), nv = new THREE.Vector3();
+          for (var i = 0; i < pos.count; i++) {
+            vv.fromBufferAttribute(pos, i); nv.fromBufferAttribute(nor, i);
+            var ax = Math.abs(nv.x), ay = Math.abs(nv.y), az = Math.abs(nv.z), uu, ww;
+            if (ax >= ay && ax >= az) { uu = vv.z * 0.42; ww = vv.y * 0.42; }
+            else if (ay >= az) { uu = vv.x * 0.42; ww = vv.z * 0.42; }
+            else { uu = vv.x * 0.42; ww = vv.y * 0.42; }
+            uv[i * 2] = uu; uv[i * 2 + 1] = ww;
+          }
+          g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+          return { geo: g, bb: bb, sz: sz, ctr: bb.getCenter(new THREE.Vector3()) };
+        }
+        var specs = [
+          { key: 'scrubber', fit: [2.6, 6.2, 2.6], x: 18.6, y: 0.3, z: 7.2, color: 0x9fb8e0, unit: 'gas-scrubber' },
+          { key: 'pump', fit: [1.0, 0.78, 0.8], x: -2.7, y: 0.28, z: 6.8, color: 0x6cabff, unit: 'ww-out' },
+          { key: 'pump', fit: [1.0, 0.78, 0.8], x: -1.1, y: 0.28, z: 6.8, color: 0x6cabff, unit: 'ww-out' },
+          { key: 'loto', fit: [0.85, 1.35, 0.65], x: 7.0, y: 0.2, z: -0.5, color: 0xffd23f, unit: 'air' },
+          { key: 'loto', fit: [0.85, 1.35, 0.65], x: 11.6, y: 0.22, z: -6.3, color: 0xffd23f, unit: 'slc' },
+          { key: 'loto', fit: [0.85, 1.35, 0.65], x: -1.6, y: 0.2, z: 10.6, color: 0xffd23f, unit: 'ww' }
+        ];
+        var pending = {};
+        function attach(spec, sg) {
+          if (!sg) return;
+          if (!geoCache[spec.key]) geoCache[spec.key] = prep(sg);
+          var P = geoCache[spec.key];
+          var kf = Math.min(spec.fit[0] / Math.max(P.sz.x, 1e-6), spec.fit[1] / Math.max(P.sz.y, 1e-6), spec.fit[2] / Math.max(P.sz.z, 1e-6));
+          var mat = new THREE.MeshStandardMaterial({ color: spec.color, metalness: 0.58, roughness: 0.34, envMapIntensity: 1.25 });
+          var mesh = new THREE.Mesh(P.geo, mat);
+          mesh.scale.setScalar(kf);
+          mesh.position.set(spec.x - P.ctr.x * kf, spec.y - P.bb.min.y * kf, spec.z - P.ctr.z * kf);
+          mesh.castShadow = true; mesh.receiveShadow = true;
+          mesh.name = 'M3-MESHY-' + spec.key;
+          if (spec.unit) mesh.userData.unitId = spec.unit;
+          scene.add(mesh); unitMeshes.push(mesh); selectables.push(mesh);
+        }
+        specs.forEach(function (spec) {
+          var apply = function (sg) { attach(spec, sg); };
+          if (cache[spec.key] && cache[spec.key].geo) { apply(cache[spec.key].geo); return; }
+          if (pending[spec.key] === undefined) {
+            pending[spec.key] = [];
+            var b = MS_GLB[spec.key];
+            if (!b) { cache[spec.key] = { geo: null }; pending[spec.key] = false; return; }
+            try {
+              var bin = atob(b), n = bin.length, u8 = new Uint8Array(n); for (var bi = 0; bi < n; bi++) u8[bi] = bin.charCodeAt(bi);
+              new global.GLTFLoader().parse(u8.buffer, '', function (g) {
+                var sg = null; g.scene.traverse(function (o) { if (o.isMesh && o.geometry && !sg) sg = o.geometry; });
+                cache[spec.key] = { geo: sg };
+                var q = pending[spec.key] || []; pending[spec.key] = null;
+                for (var k = 0; k < q.length; k++) { try { q[k](sg); } catch (e1) {} }
+              }, function () { cache[spec.key] = { geo: null }; pending[spec.key] = null; });
+            } catch (eP) { cache[spec.key] = { geo: null }; pending[spec.key] = false; }
+          }
+          if (pending[spec.key] && pending[spec.key].push) pending[spec.key].push(apply);
+        });
+      })();
 
       /* 장식 도로 (1 메시) */
       var dB = new Builder(THREE);
