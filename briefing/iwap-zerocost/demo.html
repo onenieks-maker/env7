@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#071412">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M11 6h10M12.5 6v5.4L7.4 22a3.6 3.6 0 0 0 3.3 5h10.6a3.6 3.6 0 0 0 3.3-5l-5.1-10.6V6' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>Zero-Cost IWAP — 60초 시연 영상 (3D 인트로 · HMI · 이상예지 → IES · 데이터 신뢰성 · 내보내기)</title>
+<title>Zero-Cost IWAP — 90초 시연 영상 (3D 인트로 · HMI · 이상예지 → 약품 누출 라이브 → 데이터 신뢰성 · 내보내기)</title>
 <style>
 :root{--bg:#071412;--card:#0d211e;--card2:#102824;--line:#163530;--line2:#22554b;--text:#f8fafc;--muted:#90a5a1;--dim:#5e7671;
   --emer:#34d399;--cyan:#2dd4bf;--amber:#f59e0b;}
@@ -92,7 +92,7 @@ main{max-width:1320px;margin:0 auto;padding:22px 22px 40px;}
   <a class="tbtn home" href="../../" title="Portal HOME — 업무 포털로 돌아가기">🏠 <span class="lbl">Portal HOME</span></a>
   <div class="brand">
     <div class="mark">IW</div>
-    <div class="ttl">Zero-Cost IWAP — 60초 시연 영상<small>3D 시네마틱 인트로 → 16:9 HMI → 이상예지·IES → 데이터 신뢰성 → 내보내기 → Zero-Cost IWAP</small></div>
+    <div class="ttl">Zero-Cost IWAP — 90초 시연 영상<small>3D 시네마틱 인트로 → 16:9 HMI → 이상예지 → 약품 누출(D-1701) 라이브 시연 → 데이터 신뢰성 → 내보내기 → Zero-Cost IWAP</small></div>
   </div>
   <div class="sp"></div>
   <a class="tbtn opt" href="./index.html" title="홍보 8장(Pitch Deck)으로 돌아가기">← <span class="lbl">홍보 8장</span></a>
@@ -103,34 +103,36 @@ main{max-width:1320px;margin:0 auto;padding:22px 22px 40px;}
 <main>
   <div class="hero">
     <div>
-      <span class="badge">▶ 60초 시연 영상 · 1280×720 · 30fps</span>
-      <h1 style="margin-top:10px"><em>Zero-Cost IWAP</em> — 61초 하이라이트 시연</h1>
-      <p>실제 IWAP 화면을 그대로 녹화했습니다 — 추가 설비·구독료 없이, 이미 가진 데이터로 바로.</p>
+      <span class="badge">▶ 90초 시연 영상 · 1280×720 · 30fps</span>
+      <h1 style="margin-top:10px"><em>Zero-Cost IWAP</em> — 93초 풀 시연 (약품 누출 라이브 포함)</h1>
+      <p>실제 IWAP 화면을 그대로 녹화했습니다 — 이상예지부터 <b>약품 누출(D-1701) 라이브 시연·정상 복귀</b>까지, 추가 설비·구독료 없이 이미 가진 데이터로.</p>
     </div>
   </div>
 
   <div class="stage">
-    <video id="demoVideo" controls playsinline preload="metadata" poster="./assets/demo-poster.webp" width="1280" height="720" aria-label="Zero-Cost IWAP 60초 시연 영상 — 3D 시네마틱 인트로, 16:9 HMI, 이상예지·IES 조치 가이드, 데이터 신뢰성·통신 연결, 내보내기 5종">
+    <video id="demoVideo" controls playsinline preload="metadata" poster="./assets/demo-poster.webp" width="1280" height="720" aria-label="Zero-Cost IWAP 90초 시연 영상 — 3D 시네마틱 인트로, 16:9 HMI, 이상예지 EWMA, 약품 누출(D-1701) 라이브 시연과 정상 복귀, 데이터 신뢰성·통신 연결, 내보내기 5종">
       <source src="./iwap-demo-60s.mp4" type="video/mp4">
       이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./iwap-demo-60s.mp4" download>MP4 다운로드</a>
     </video>
   </div>
 
   <div class="chapters" id="chapters" role="tablist" aria-label="영상 챕터 — 누르면 해당 구간으로 이동">
-    <button type="button" class="chip" data-t="0"><b>00:00</b><span>3D 시네마틱 인트로</span><small>9.6초</small></button>
+    <button type="button" class="chip" data-t="0"><b>00:00</b><span>3D 시네마틱 인트로</span><small>9.3초</small></button>
     <button type="button" class="chip" data-t="9.4"><b>00:09</b><span>16:9 HMI · 보기 설정 드로어</span><small>12.9초</small></button>
-    <button type="button" class="chip" data-t="22.3"><b>00:22</b><span>이상예지 → IES 조치 가이드</span><small>15.9초</small></button>
-    <button type="button" class="chip" data-t="38.0"><b>00:38</b><span>데이터 신뢰성 · 통신 연결</span><small>10.5초</small></button>
-    <button type="button" class="chip" data-t="48.2"><b>00:48</b><span>내보내기 5종</span><small>8.5초</small></button>
-    <button type="button" class="chip" data-t="56.5"><b>00:56</b><span>Zero-Cost IWAP</span><small>5.2초</small></button>
+    <button type="button" class="chip" data-t="22.2"><b>00:22</b><span>이상예지 — EWMA 사전 징후</span><small>13.2초</small></button>
+    <button type="button" class="chip" data-t="35.4"><b>00:35</b><span>약품 누출(D-1701) 라이브 시연</span><small>34.2초</small></button>
+    <button type="button" class="chip" data-t="69.6"><b>01:09</b><span>데이터 신뢰성 · 통신 연결</span><small>10.3초</small></button>
+    <button type="button" class="chip" data-t="79.9"><b>01:19</b><span>내보내기 5종</span><small>8.3초</small></button>
+    <button type="button" class="chip" data-t="88.2"><b>01:28</b><span>Zero-Cost IWAP</span><small>5.3초</small></button>
   </div>
 
   <div class="meta">
-    <span class="mchip"><b>61.7초</b> · 1280×720 · 30fps</span>
-    <span class="mchip">H.264 High · AAC 48kHz stereo · <b>9.4MB</b></span>
+    <span class="mchip"><b>93.4초</b> · 1280×720 · 30fps</span>
+    <span class="mchip">H.264 High · AAC 48kHz stereo · <b>10.5MB</b></span>
     <span class="mchip">0원 제작 · 자체 합성 음악 · <b>음성 안내 포함</b></span>
+    <span class="mchip">−16.0 LUFS · <b>음성 8문단</b></span>
     <div class="actions">
-      <a class="abtn" id="btnDownload" href="./iwap-demo-60s.mp4" download="IWAP_시연영상_60s.mp4">⬇ MP4 다운로드</a>
+      <a class="abtn" id="btnDownload" href="./iwap-demo-60s.mp4" download="IWAP_시연영상_90s.mp4">⬇ MP4 다운로드</a>
       <a class="abtn em" id="btnLive" href="../../iwap/" target="_blank" rel="noopener">💧 IWAP 라이브 열기 →</a>
     </div>
   </div>
@@ -145,8 +147,8 @@ main{max-width:1320px;margin:0 auto;padding:22px 22px 40px;}
       <p><b>44px 슬림 바 · ⚙ 보기 설정 드로어</b>로 구역·시점·레이어를 제어하고, <b>EWMA 추세 마커 !</b> 호버 → 원인 → <b>IES 원인·조치 가이드</b>까지 한 번에.</p>
     </div>
     <div class="ncard">
-      <h3>03 · 데이터 신뢰성 &amp; 내보내기</h3>
-      <p><b>LIVE 실측 연동일 때만</b> 현장 표준 4색 배색이 살아납니다 — 미수신은 미수신으로 표시. <b>내보내기 5종</b>(XLSX · CSV · JSON · HTML 리포트 · A4 인쇄)와 시연 링크로 마무리.</p>
+      <h3>03 · 약품 누출 라이브 &amp; 내보내기</h3>
+      <p><b>이상알람 01 약품 누출(D-1701)</b>을 실제 클릭해 발동 — 3D 확산 반경·경보 HUD, 모의 수집기 갱신(잔량 2.0% 위험), <b>조치 크게 보기</b>(핵심 1·2·3 · 2D 도해 · 현장 사진 · SOP 5단계), <b>정상 복귀</b>까지 한 흐름. 이어서 <b>내보내기 5종</b>으로 마무리.</p>
     </div>
   </div>
 
@@ -182,7 +184,7 @@ main{max-width:1320px;margin:0 auto;padding:22px 22px 40px;}
   video.addEventListener('loadedmetadata', function(){
     // URL 해시(#t=31.5) 또는 ?t=31.5 로 특정 구간부터 열기
     var m = /(?:^|[#&?])t=([0-9.]+)/.exec(location.hash + '&' + location.search);
-    if (m) { try { video.currentTime = Math.min(parseFloat(m[1]) || 0, (video.duration || 62) - 1); } catch(e){} }
+    if (m) { try { video.currentTime = Math.min(parseFloat(m[1]) || 0, (video.duration || 94) - 1); } catch(e){} }
     paint();
   });
 })();
