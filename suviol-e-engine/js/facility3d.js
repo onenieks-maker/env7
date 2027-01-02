@@ -122,6 +122,14 @@
       var scene = new THREE.Scene();
       scene.background = new THREE.Color(0x081321);
       scene.fog = low ? null : new THREE.Fog(0x081321, 26, 48);
+      /* [v3.0.0] 절차적 PMREM 환경 반사(IBL) — 외부 HDR 0KB. 금속 배관·스틸·수조 유리가 실제 반사광을 머금는다(Low 제외) */
+      try {
+        if (!low && global.Mini3D && Mini3D.reality && Mini3D.reality.attach) {
+          var __rl = Mini3D.reality.attach(renderer, { scene: scene, palette: [0x16324e, 0x3f6f92, 0x081321], exposure: 1.08 });
+          __rl.setHigh(true);
+          scene.userData.__m3dReality = __rl;
+        }
+      } catch (eRL) {}
 
       var camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 120);
 
