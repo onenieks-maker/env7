@@ -523,6 +523,48 @@
   a.card .arrow { transition: transform .12s ease, color .12s ease; }
   a.card:hover .arrow { transform: translate(2px, -2px); color: var(--cyan-2); }
 
+  /* ── 2027-01-02 · IRP 카드 2분할 — 왼쪽 PC 브라우저(./irp/) · 오른쪽 모바일 현장편(./irp-mobile/) ── */
+  .card.irp-split {
+    display: flex; flex-direction: column; gap: 9px;
+    width: 100%; height: 100%; min-width: 0;
+    padding: 14px 14px 13px;
+    background: linear-gradient(180deg, var(--card) 0%, #0b1526 100%);
+    border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .irp-split .irp-head { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .irp-split .irp-halves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+  a.irp-half {
+    position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    min-height: 64px; padding: 8px 11px; border-radius: 11px;
+    text-decoration: none; color: inherit; min-width: 0;
+    border: 1px solid rgba(56,189,248,0.24); background: rgba(56,189,248,0.06);
+    transition: background .12s ease, border-color .12s ease, transform .12s ease;
+  }
+  a.irp-half:hover, a.irp-half:focus-visible {
+    background: rgba(56,189,248,0.13); border-color: rgba(56,189,248,0.52); transform: translateY(-1px); outline: none;
+  }
+  a.irp-half:active { transform: scale(0.995); }
+  a.irp-half .hi { font-size: 13px; line-height: 1; color: var(--cyan); display: block; }
+  a.irp-half .hi svg { width: 17px; height: 17px; display: block; }
+  a.irp-half.mob .hi { color: var(--teal); }
+  a.irp-half .ht { font-size: 0.86rem; font-weight: 800; color: #eaf6ff; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.irp-half .hs { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.05em; color: #8ba9cb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.irp-half .ha { position: absolute; top: 7px; right: 9px; font-size: 12px; line-height: 1; color: var(--cyan); }
+  a.irp-half.mob { border-color: rgba(52,211,153,0.30); background: rgba(52,211,153,0.075); }
+  a.irp-half.mob:hover, a.irp-half.mob:focus-visible { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.56); }
+  a.irp-half.mob .ha { color: var(--teal); }
+  @media (max-width: 520px) {
+    .card.irp-split { padding: 12px 12px 11px; gap: 8px; }
+    .irp-split .irp-head { gap: 11px; }
+    a.irp-half { min-height: 58px; padding: 7px 9px; }
+    a.irp-half .ht { font-size: 0.82rem; }
+  }
+  @media (max-width: 340px) {
+    a.irp-half { padding: 7px 7px; }
+    a.irp-half .ht { font-size: 0.76rem; }
+    a.irp-half .hs { font-size: 0.5rem; }
+  }
+
   /* ── 푸터: © 2027 JUGU. All Rights Reserved. ── */
   .site-footer { margin-top: 30px; padding-top: 2px; text-align: center; }
   .footer-rule {
@@ -1168,20 +1210,35 @@
         </a>
       </li>
       <li>
-        <a class="card" href="./irp/">
-          <div class="ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" focusable="false">
-              <path d="M12 3 19.5 5.8v5.7c0 4.4-3.1 7.6-7.5 9.5-4.4-1.9-7.5-5.1-7.5-9.5V5.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M8.6 12.1l2.4 2.4 4.4-4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        <div class="card irp-split" role="group" aria-label="IRP — PC 브라우저 전체판 또는 모바일 현장판 선택">
+          <div class="irp-head">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M12 3 19.5 5.8v5.7c0 4.4-3.1 7.6-7.5 9.5-4.4-1.9-7.5-5.1-7.5-9.5V5.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M8.6 12.1l2.4 2.4 4.4-4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="txt">
+              <strong>IRP <span class="full">(Intelligent Risk Platform)</span></strong>
+              <span class="desc">지능형 AI 위험성평가 재맵핑 시스템</span>
+              <span class="chips"><i>2,663 Risk DB</i><i>AI Remapping</i></span>
+            </div>
           </div>
-          <div class="txt">
-            <strong>IRP <span class="full">(Intelligent Risk Platform)</span></strong>
-            <span class="desc">지능형 AI 위험성평가 재맵핑 시스템</span>
-            <span class="chips"><i>2,663 Risk DB</i><i>AI Remapping</i></span>
+          <div class="irp-halves">
+            <a class="irp-half pc" href="./irp/" data-testid="irp-pc-browser" aria-label="IRP PC 브라우저 전체판 열기">
+              <span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.4" y="4.2" width="19.2" height="13.2" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 20.4h7.2M12 17.4v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span class="ht">PC 브라우저</span>
+              <span class="hs">전체판 · 21개 화면</span>
+              <span class="ha" aria-hidden="true">↗</span>
+            </a>
+            <a class="irp-half mob" href="./irp-mobile/" data-testid="irp-mobile-field" aria-label="IRP 모바일 현장판 열기">
+              <span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="6.4" y="2.6" width="11.2" height="18.8" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 5.6h3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.8" r="1" fill="currentColor"/></svg></span>
+              <span class="ht">모바일 현장판</span>
+              <span class="hs">현장 4버튼</span>
+              <span class="ha" aria-hidden="true">↗</span>
+            </a>
           </div>
-          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </a>
+        </div>
       </li>
       <li>
         <a class="card" href="./eco-calc/">
@@ -1386,7 +1443,7 @@
   var SUPABASE_ANON_KEY = 'sb_publishable_FlBXNy5Py_G6BbibembMbA_s4k53EHf';
   var EMAIL_DOMAIN = '@suviol.local';
   var ROLE_BY_EMAIL = { 'admin@suviol.local': 'ADMIN', 'dp2@suviol.local': 'DP2' };
-  var DP2_ALLOWED_HREFS = ['./iwap/', './irp/', './e-engine/'];
+  var DP2_ALLOWED_HREFS = ['./iwap/', './irp/', './irp-mobile/', './e-engine/'];
   var MSG_INVALID = '아이디 또는 비밀번호가 일치하지 않습니다.';
 
   var gate = document.getElementById('gate');
@@ -1477,7 +1534,7 @@
     if (role !== 'DP2') return;
     var items = document.querySelectorAll('#panel-jugu .cards > li');
     Array.prototype.forEach.call(items, function (li) {
-      var a = li.querySelector('a.card[href]');
+      var a = li.querySelector('a.card[href]') || li.querySelector('a.irp-half[href]');
       var href = a ? a.getAttribute('href') : '';
       if (DP2_ALLOWED_HREFS.indexOf(href) < 0 && li.parentNode) li.parentNode.removeChild(li);
     });

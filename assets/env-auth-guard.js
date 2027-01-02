@@ -26,7 +26,7 @@
     var SUPABASE_URL = 'https://wsyeldyjszjinhbbieyl.supabase.co';
     var SUPABASE_ANON_KEY = 'sb_publishable_FlBXNy5Py_G6BbibembMbA_s4k53EHf';
     var ROLE_BY_EMAIL = { 'admin@suviol.local': 'ADMIN', 'dp2@suviol.local': 'DP2' };
-    var DP2_ALLOWED = { iwap: 1, irp: 1, 'e-engine': 1 };
+    var DP2_ALLOWED = { iwap: 1, irp: 1, 'irp-mobile': 1, 'e-engine': 1 };
     var VERIFY_TIMEOUT_MS = 9000;
 
     var seg = path.split('/');                       /* ['', 'env7', 'iwap', ...] */
